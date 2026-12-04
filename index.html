@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GreenShop — Эрүүл мэндийн дэлгүүр</title>
+<meta name="description" content="Хараат бус түгээгчийн онлайн дэлгүүр. Бүртгүүлж, гишүүн болж, хөнгөлөлттэй худалдан аваарай.">
+<style>
+:root{
+  --green:#2f7d32; --green-d:#1f5a23; --lime:#a6d608; --ink:#14201a; --mute:#5b6b61;
+  --bg:#fbfcf8; --card:#fff; --line:#e4eadf; --soft:#f1f6e8; --warn:#e8590c;
+  --ease:cubic-bezier(.22,1,.36,1); --r:18px;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1712;--card:#16211a;--ink:#eef4ea;--mute:#9db0a2;--line:#243329;--soft:#1a2a1f}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg path{stroke-dasharray:80;stroke-dashoffset:80;animation:draw 1.2s var(--ease) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+nav.links{display:flex;gap:6px;margin-left:12px}
+nav.links a{padding:8px 12px;border-radius:99px;font-size:14px;color:var(--mute);text-decoration:none;position:relative;transition:.3s var(--ease)}
+nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--soft)}
+.sp{flex:1}
+.lang{position:relative;display:flex;background:var(--soft);border-radius:99px;padding:3px;font-size:12px;font-weight:700}
+.lang button{position:relative;z-index:1;padding:5px 11px;border-radius:99px;color:var(--mute);transition:color .3s}
+.lang button.on{color:#fff}
+.lang i{position:absolute;top:3px;left:3px;height:calc(100% - 6px);width:calc(50% - 3px);background:var(--green);border-radius:99px;transition:transform .4s var(--ease)}
+.lang[data-l=en] i{transform:translateX(100%)}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:.3s var(--ease)}
+.ib:hover{background:var(--soft)}
+.badge{position:absolute;top:2px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--green);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.bump{animation:bump .5s var(--ease)}
+@keyframes bump{40%{transform:scale(1.5)}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:99px;background:var(--green);color:#fff;font-weight:600;font-size:15px;transition:transform .3s var(--ease),box-shadow .3s,background .3s;text-decoration:none}
+.btn:hover{background:var(--green-d);box-shadow:0 10px 24px -10px var(--green)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft);box-shadow:none}
+.btn.sm{padding:8px 16px;font-size:13px}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:var(--soft);padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.035em;margin:18px 0}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.mask:nth-child(2)>span{animation-delay:.12s}.mask:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero p.lead{color:var(--mute);font-size:18px;max-width:520px;opacity:0;animation:fade .8s .5s forwards}
+.cta{display:flex;gap:12px;margin-top:28px;opacity:0;animation:fade .8s .65s forwards}
+@keyframes fade{to{opacity:1}}
+.orb{position:relative;aspect-ratio:1;max-width:460px;margin:auto;width:100%}
+.orb .blob{position:absolute;inset:6%;background:linear-gradient(135deg,var(--lime),var(--green));border-radius:58% 42% 55% 45%/48% 56% 44% 52%;animation:morph 12s ease-in-out infinite;opacity:.95}
+@keyframes morph{50%{border-radius:42% 58% 40% 60%/58% 42% 58% 42%;transform:rotate(14deg) scale(1.04)}}
+.orb .leaf{position:absolute;animation:float 6s ease-in-out infinite}
+.orb .l1{top:2%;left:8%;width:22%}.orb .l2{bottom:6%;right:2%;width:28%;animation-delay:-2s}.orb .l3{top:40%;left:-4%;width:16%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+.orb .jar{position:absolute;inset:18% 26%;background:#fff;border-radius:24px;box-shadow:0 30px 60px -20px rgba(20,60,20,.5);display:grid;place-items:center;text-align:center;font-weight:800;color:var(--green-d);animation:float 7s ease-in-out infinite;padding:10px}
+.orb .jar small{display:block;font-weight:500;color:var(--mute);font-size:11px}
+.stats{display:flex;gap:34px;margin-top:34px;opacity:0;animation:fade .8s .8s forwards}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mute)}
+/* sections */
+section{padding:56px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;margin-bottom:26px;gap:16px}
+h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em}
+.sh p{color:var(--mute);font-size:15px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*60ms)}
+.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(20,60,20,.35)}
+.thumb{position:relative;aspect-ratio:1/.82;background:linear-gradient(160deg,var(--soft),#e7f2cf);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.thumb .pic{font-size:64px;transition:transform .6s var(--ease)}
+.card:hover .pic{transform:scale(1.14) rotate(-4deg)}
+.tag{position:absolute;top:12px;left:12px;background:var(--warn);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
+.tag.g{background:var(--green)}
+.fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.fav svg{width:19px;fill:none;stroke:var(--mute);stroke-width:2;transition:.3s}
+.fav.on svg{fill:#e03131;stroke:#e03131;animation:pop .5s var(--ease)}
+@keyframes pop{40%{transform:scale(1.5)}}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb .cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green)}
+.cb h3{font-size:16px;line-height:1.3}
+.cb p{font-size:13px;color:var(--mute);flex:1}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pr b{font-size:19px;letter-spacing:-.02em}
+.pr s{color:var(--mute);font-size:13px}
+.pr .mp{font-size:12px;color:var(--green);font-weight:700;background:var(--soft);padding:2px 8px;border-radius:99px;width:100%;transition:.4s}
+.row{display:flex;gap:8px;margin-top:10px}
+.row .btn{flex:1;justify-content:center}
+/* deals */
+.deals{background:linear-gradient(135deg,#183a1c,#2f7d32);color:#fff;border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.deals::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(var(--lime),transparent 65%);opacity:.35;animation:float 9s infinite}
+.deals .sh p{color:#cfe7c8}
+.cd{display:flex;gap:8px}
+.cd div{background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;text-align:center;min-width:58px}
+.cd b{display:block;font-size:22px;font-variant-numeric:tabular-nums;overflow:hidden;height:30px;line-height:30px}
+.cd b span{display:inline-block;animation:roll .5s var(--ease)}
+@keyframes roll{from{transform:translateY(100%);opacity:0}}
+.cd small{font-size:10px;opacity:.75;text-transform:uppercase;letter-spacing:.1em}
+.deals .card{color:var(--ink)}
+/* steps + member */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.step i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--green);font-weight:800;margin-bottom:12px}
+.step p{color:var(--mute);font-size:14px;margin-top:4px}
+.member{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--soft);border-radius:28px;padding:38px;align-items:center}
+.member ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:15px}
+.member li::before{content:"✓";color:var(--green);font-weight:800;margin-right:10px}
+.prog{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid var(--line)}
+.bar{height:14px;background:var(--soft);border-radius:99px;overflow:hidden;margin:14px 0 8px;position:relative}
+.bar>i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--lime),var(--green));border-radius:99px;transition:width 1.6s var(--ease)}
+.bar>i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:shine 2.4s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+/* shop toolbar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.chip{padding:8px 16px;border-radius:99px;border:1px solid var(--line);font-size:14px;background:var(--card);transition:.3s var(--ease)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.tools input,.tools select,.fld input{padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;outline:none;transition:.3s}
+.tools input:focus,.fld input:focus{border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
+/* drawer + modal */
+.veil{position:fixed;inset:0;background:rgba(10,20,14,.5);opacity:0;pointer-events:none;transition:.4s;z-index:40}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:50;transform:translateX(104%);transition:transform .6s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:18px}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.df{padding:18px 20px;border-top:1px solid var(--line)}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);animation:fade .4s forwards;opacity:0}
+.li .e{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.li div.m{flex:1;font-size:14px}.li div.m small{color:var(--mute)}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:700}
+.tot{display:flex;justify-content:space-between;font-size:15px;margin:4px 0}
+.tot.b{font-size:20px;font-weight:800}
+.modal{position:fixed;left:50%;top:50%;width:min(480px,92vw);max-height:90vh;overflow:auto;background:var(--bg);border-radius:24px;padding:30px;z-index:60;transform:translate(-50%,-46%) scale(.94);opacity:0;pointer-events:none;transition:.5s var(--ease)}
+.modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.modal h3{font-size:24px;letter-spacing:-.02em;margin-bottom:6px}
+.fld{display:grid;gap:10px;margin:16px 0}
+.fld input{border-radius:14px;width:100%}
+.mut{color:var(--mute);font-size:14px}
+.code{font:700 28px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;background:var(--soft);border:2px dashed var(--green);border-radius:16px;padding:18px;text-align:center;margin:14px 0;color:var(--green-d)}
+.code span{display:inline-block;opacity:0;transform:translateY(10px);animation:cr .5s var(--ease) forwards}
+@keyframes cr{to{opacity:1;transform:none}}
+.qr{width:min(260px,100%);aspect-ratio:1;margin:10px auto;border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);overflow:hidden;background:#fff}
+.qr img{width:100%;height:100%;object-fit:contain}
+.x{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--soft);font-size:18px}
+/* pages */
+.page{display:none}
+.page.on{display:block;animation:pg .7s var(--ease)}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 0}
+.pd .big{aspect-ratio:1;border-radius:28px;background:linear-gradient(160deg,var(--soft),#e7f2cf);display:grid;place-items:center;font-size:150px}
+.pd h2{margin:10px 0}
+.pd ul{padding-left:18px;color:var(--mute);margin:8px 0 16px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;font-size:14px;z-index:90;transition:.5s var(--ease)}
+.toast.on{transform:translate(-50%,0)}
+.fly{position:fixed;width:16px;height:16px;border-radius:50%;background:var(--green);z-index:99;pointer-events:none}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:13px;margin-top:40px}
+.ham{display:none}
+@media(max-width:820px){
+  nav.links{display:none}.hero .wrap,.member,.pd{grid-template-columns:1fr}.orb{max-width:300px}.member{padding:24px}.deals{padding:22px}
+  .sh{flex-direction:column;align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv,.mask>span,.hero p.lead,.cta,.stats{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#home" style="text-decoration:none;color:inherit">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#2f7d32" stroke-width="2.5" stroke-linecap="round"><path d="M6 26C6 14 14 6 27 5c0 13-8 21-21 21zM6 26l12-12"/></svg>GreenShop</a>
+  <nav class="links">
+    <a href="#home" data-p="home" data-t="nav_home"></a>
+    <a href="#shop" data-p="shop" data-t="nav_shop"></a>
+    <a href="#deals" data-p="home" data-t="nav_deals"></a>
+    <a href="#membership" data-p="home" data-t="nav_member"></a>
+  </nav>
+  <div class="sp"></div>
+  <div class="lang" id="lang" data-l="mn"><i></i><button data-l="mn" class="on">МН</button><button data-l="en">EN</button></div>
+  <button class="ib" id="favBtn" aria-label="Favorites"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg><span class="badge" id="favN">0</span></button>
+  <button class="ib" id="cartBtn" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 7h14l-1.5 12h-11zM9 7a3 3 0 016 0"/></svg><span class="badge" id="cartN">0</span></button>
+  <button class="btn sm" id="accBtn"></button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div class="page on" id="p-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <span class="eyebrow" data-t="eyebrow"></span>
+      <h1><span class="mask"><span data-t="h1a"></span></span><span class="mask"><span data-t="h1b"></span></span></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta"><a class="btn" href="#shop" data-t="cta1"></a><button class="btn ghost" id="heroJoin" data-t="cta2"></button></div>
+      <div class="stats"><div><b data-count="120">0</b><span data-t="s1"></span></div><div><b data-count="30" data-suf="%">0</b><span data-t="s2"></span></div><div><b data-count="24" data-suf="ц">0</b><span data-t="s3"></span></div></div>
+    </div>
+    <div class="orb">
+      <div class="blob"></div>
+      <svg class="leaf l1" viewBox="0 0 32 32" fill="#2f7d32"><path d="M4 28C4 14 12 5 28 4c0 15-9 24-24 24z"/></svg>
+      <svg class="leaf l2" viewBox="0 0 32 32" fill="#a6d608"><path d="M4 28C4 14 12 5 28 4c0 15-9 24-24 24z"/></svg>
+      <svg class="leaf l3" viewBox="0 0 32 32" fill="#fff"><path d="M4 28C4 14 12 5 28 4c0 15-9 24-24 24z"/></svg>
+      <div class="jar"><div>GreenShop<small data-t="jar"></small></div></div>
+    </div>
+  </div></div>
+
+  <section id="deals"><div class="wrap"><div class="deals rv">
+    <div class="sh"><div><span class="eyebrow" style="background:rgba(255,255,255,.14);color:#e9ffd0" data-t="wk"></span><h2 style="margin-top:10px" data-t="deals_h"></h2><p data-t="deals_p"></p></div>
+    <div class="cd" id="cd"></div></div>
+    <div class="grid" id="dealGrid"></div>
+  </div></div></section>
+
+  <section><div class="wrap">
+    <div class="sh rv"><div><h2 data-t="best_h"></h2><p data-t="best_p"></p></div><a class="btn ghost sm" href="#shop" data-t="all"></a></div>
+    <div class="grid" id="bestGrid"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sh rv"><h2 data-t="how_h"></h2></div>
+    <div class="steps">
+      <div class="step rv" style="--i:0"><i>1</i><b data-t="st1"></b><p data-t="st1p"></p></div>
+      <div class="step rv" style="--i:1"><i>2</i><b data-t="st2"></b><p data-t="st2p"></p></div>
+      <div class="step rv" style="--i:2"><i>3</i><b data-t="st3"></b><p data-t="st3p"></p></div>
+      <div class="step rv" style="--i:3"><i>4</i><b data-t="st4"></b><p data-t="st4p"></p></div>
+    </div>
+  </div></section>
+
+  <section id="membership"><div class="wrap"><div class="member rv">
+    <div><span class="eyebrow" data-t="mem_e"></span><h2 style="margin:12px 0" data-t="mem_h"></h2>
+      <ul><li data-t="m1"></li><li data-t="m2"></li><li data-t="m3"></li><li data-t="m4"></li></ul>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:16px"><b style="font-size:34px;letter-spacing:-.03em" id="memPrice"></b><span class="mut" data-t="once"></span></div>
+      <button class="btn" id="memBtn"></button>
+    </div>
+    <div class="prog" id="progBox"></div>
+  </div></div></section>
+</div>
+
+<!-- SHOP -->
+<div class="page" id="p-shop"><div class="wrap" style="padding-top:36px">
+  <div class="sh"><div><h2 data-t="nav_shop"></h2><p data-t="shop_p"></p></div></div>
+  <div class="tools"><input id="q" data-ph="search"><select id="sort"><option value="pop" data-t="so1"></option><option value="lo" data-t="so2"></option><option value="hi" data-t="so3"></option></select><span id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></span></div>
+  <div class="grid" id="shopGrid"></div>
+</div></div>
+
+<!-- PRODUCT -->
+<div class="page" id="p-product"><div class="wrap" id="pdBox"></div></div>
+
+<!-- ACCOUNT -->
+<div class="page" id="p-account"><div class="wrap" style="padding:36px 20px">
+  <div class="sh"><div><h2 id="accName"></h2><p id="accSub"></p></div><button class="btn ghost sm" id="logout" data-t="logout"></button></div>
+  <div class="member rv in" style="margin-bottom:30px"><div id="accMem"></div><div class="prog" id="progBox2"></div></div>
+  <div class="sh"><h2 data-t="favs"></h2></div><div class="grid" id="favGrid"></div>
+  <div class="sh" style="margin-top:36px"><h2 data-t="orders"></h2></div><div id="orderList"></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><span data-t="foot"></span> · 📞 <a href="tel:72302163" style="color:inherit">72302163</a> · <a href="terms.html" target="_blank" style="color:inherit" data-t="terms"></a></div></footer>
+
+<div id="gate" style="position:fixed;inset:0;z-index:200;background:var(--bg);display:none;place-items:center;padding:20px">
+  <div style="max-width:460px;text-align:center">
+    <div id="gMain">
+      <h2 id="gh"></h2><p class="mut" id="gp" style="margin:12px 0 18px"></p>
+      <label style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14px;margin-bottom:18px;cursor:pointer"><input type="checkbox" id="gc" style="margin-top:4px;width:18px;height:18px;accent-color:var(--green)"><span><span id="gl"></span> (<a href="terms.html" target="_blank" id="gt" style="color:var(--green)"></a>)</span></label>
+      <div style="display:grid;gap:10px"><button class="btn" id="gok" disabled style="justify-content:center;opacity:.5"></button><button class="btn ghost" id="gno" style="justify-content:center"></button></div>
+    </div>
+    <div id="gBye" style="display:none"><p class="mut" id="gb"></p><button class="btn ghost" id="gback" style="margin-top:16px"></button></div>
+  </div>
+</div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer"><div class="dh"><span data-t="cart"></span><button class="ib" id="closeCart">✕</button></div><div class="db" id="cartList"></div><div class="df" id="cartFoot"></div></aside>
+<div class="modal" id="modal"><button class="x" id="mx">✕</button><div id="mbody"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIG: tune everything here ===== */
+const CONFIG={
+  API_URL:"",                 // Apps Script web-app URL (see backend/Code.gs). Empty = demo mode (localStorage)
+  MARKUP:0.10,                // guest price = official retail * (1+MARKUP)
+  MEMBER_DISC:0.25,           // base member discount; +BONUS_DISC only after the monthly points goal => max 30%
+  MIN_MARGIN:0.05,            // price never drops below cost*1.05, whatever the discounts
+  PHONE:"72302163", TERMS_VER:"2026-12-01",
+  MEMBER_FEE:178000,
+  GOAL_PTS:2500, BONUS_DISC:0.05,   // extra tier discount after hitting monthly points
+  FREE_SHIP:150000,
+  CODE_PREFIX:"GS",
+  QPAY_IMG:"img/qpay.webp",   // direct bank QPay QR (replace by merchant-API invoice QR later)
+  QPAY_NAME:"GreenShop"
+};
+/* Products read from Book 1 (official Herbalife Mongolia screenshots). retail = "Жижиглэнгийн үнэ", cost = "Таны үнэ" (YOUR purchase price), pv = "Оноо".
+   sales = popularity guess for the weekly-deal picker (replace with real sales). v:false = name partly unreadable in the screenshot, verify. */
+const PRODUCTS=[
+ {id:"149K",e:"🍫",cat:"bar",retail:79215,cost:69672.5,pv:7.55,sales:70,mn:["H24 Achieve уургийн батончик — Шоколадны үйрмэгтэй жигнэмэгийн амт","Нэг хайрцагт 6 батончик."],en:["H24 Achieve Protein Bar — Chocolate Chip Cookie","Box of 6 bars."]},
+ {id:"150K",e:"🍫",cat:"bar",retail:79215,cost:69672.5,pv:7.55,sales:55,mn:["H24 Achieve уургийн батончик — Хар шоколадны амт","Нэг хайрцагт 6 батончик."],en:["H24 Achieve Protein Bar — Dark Chocolate","Box of 6 bars."]},
+ {id:"0260",e:"🍋",cat:"bar",retail:80739,cost:71013,pv:7.7,sales:20,mn:["Уургийн батончик — Цитрус нимбэг","Нэг хайрцаг."],en:["Protein Bar — Citrus Lemon","One box."]},
+ {id:"4473",e:"🥛",cat:"shake",retail:81330,cost:62845.75,pv:14,sales:90,mn:["Формула 1 Экспресс — Цангис болон цагаан шоколад","392 г · 7 батончик × 56 г."],en:["Formula 1 Express — Cranberry & White Chocolate","392 g · 7 bars × 56 g."]},
+ {id:"F1E",e:"🥤",cat:"shake",retail:119248,cost:92146,pv:20.15,sales:45,mn:["Ф1 Оройн коктейль","Оройн хоолны коктейль."],en:["F1 Evening Shake","Evening meal shake."]},
+ {id:"PRT",e:"🥞",cat:"shake",retail:117242,cost:94800.5,pv:20,sales:15,v:false,mn:["Уураг бэлдэц 480 г","Нэр бүрэн уншигдаагүй — баталгаажуулна."],en:["Protein mix 480 g","Name partly unreadable — verify."]}
+];
+const CATS={all:["Бүгд","All"],bar:["Батончик","Bars"],shake:["Коктейль","Shakes"]};
+/* ===== i18n ===== */
+const T={mn:{
+nav_home:"Нүүр",nav_shop:"Дэлгүүр",nav_deals:"7 хоногийн хямдрал",nav_member:"Гишүүнчлэл",login:"Нэвтрэх",acc:"Миний бүртгэл",
+eyebrow:"Хараат бус түгээгч",h1a:"Эрүүл амьдралаа",h1b:"өнөөдрөөс эхлээрэй.",lead:"Бүртгүүлэхэд үнэгүй. Дуртай бүтээгдэхүүнээ хадгалж, гишүүн болоод 30% хүртэл хэмнээрэй.",cta1:"Дэлгүүр үзэх",cta2:"Үнэгүй бүртгүүлэх",
+s1:"Бүтээгдэхүүн",s2:"Гишүүний хөнгөлөлт",s3:"Хүргэлт хүлээн авалт",jar:"Эрүүл өдөр",
+wk:"Энэ 7 хоног",deals_h:"7 хоногийн онцлох хямдрал",deals_p:"Хязгаартай хугацаа. Бүртгэлтэй хэрэглэгч бүрт.",
+best_h:"Эрэлттэй бүтээгдэхүүн",best_p:"Хамгийн их захиалагддаг",all:"Бүгдийг үзэх",
+how_h:"Хэрхэн ажилладаг вэ",st1:"Бүртгүүлэх",st1p:"Үнэгүй, 1 минут.",st2:"Сагсанд нэмэх",st2p:"Дуртайгаа хадгалаад сонгоно.",st3:"QPay-ээр төлөх",st3p:"Өвөрмөц кодтойгоор.",st4:"Хүлээн авах",st4p:"Бид захиалгыг баталгаажуулна.",
+mem_e:"GreenShop клуб",mem_h:"Клубийн гишүүн болж 25% хөнгөлөлт, сарын зорилтоор 30% хүртэл аваарай",m1:"Бүх бүтээгдэхүүнд 25% тогтмол хөнгөлөлт",m2:"Сар бүр 2,500 оноо цуглуулбал нэмэлт 5%",m3:"7 хоногийн хямдрал дээр илүү сайн үнэ",m4:"Тэргүүлэх захиалга",once:"нэг удаа",
+join:"Гишүүн болох",joined:"Та гишүүн ✓",prog_h:"Сарын оноо",prog_n:"{n} оноо дутуу — нэмэлт {b}% хөнгөлөлт нээгдэнэ",prog_d:"Зорилт биелсэн! Нэмэлт хөнгөлөлт идэвхжлээ 🎉",prog_g:"Нэвтэрч сарын онооны явцаа харна уу.",
+shop_p:"Бүх үнэ албан ёсны үнэтэй уялдсан.",so1:"Эрэлттэй",so2:"Үнэ ↑",so3:"Үнэ ↓",search:"Хайх...",
+add:"Сагсанд нэм",view:"Дэлгэрэнгүй",cart:"Сагс",empty:"Сагс хоосон",sub:"Дүн",disc:"Хөнгөлөлт",ship:"Хүргэлт",free:"Үнэгүй",total:"Нийт",checkout:"Төлбөр төлөх",
+guest:"Гишүүний үнэ",save:"Гишүүнд {x}₮ хэмнэнэ",deal:"-{n}% ХЯМДРАЛ",hot:"ЭРЭЛТТЭЙ",added:"Сагсанд нэмэгдлээ",favs:"Хадгалсан бүтээгдэхүүн",orders:"Миний захиалга",noOrd:"Захиалга алга",noFav:"Хадгалсан алга",logout:"Гарах",
+reg:"Бүртгүүлэх",lgn:"Нэвтрэх",name:"Нэр",email:"И-мэйл",phone:"Утас",pass:"Нууц үг",have:"Бүртгэлтэй юу? Нэвтрэх",nohave:"Шинэ хэрэглэгч? Бүртгүүлэх",wel:"Тавтай морил",
+pay_h:"QPay төлбөр",pay_p:"Гүйлгээний утга дээр доорх кодыг ЗААВАЛ бичнэ үү:",copy:"Хуулах",copied:"Хуулсан ✓",paid:"Би төлсөн",pay_amt:"Төлөх дүн",qr_ph:"QPay зураг энд орно",pend:"Хүлээгдэж байна",ok:"Төлөгдсөн",thanks:"Баярлалаа! Бид гүйлгээг шалгаад баталгаажуулна.",
+memPay:"Гишүүнчлэлийн төлбөр",loginFirst:"Эхлээд нэвтэрнэ үү",pts:"оноо",
+foot:"© GreenShop · Herbalife-ийн хараат бус гишүүн. Herbalife компани биш, албан ёсны сайт биш. Бүтээгдэхүүн өвчин эмчлэхгүй.",terms:"Үйлчилгээний нөхцөл",nr_note:"⚠ Төлсөн төлбөр БУЦААГДАХГҮЙ. Сонголтоо сайн нягтлаарай.",nr_chk:"Бүтээгдэхүүн, тоо ширхэг, дүнгээ шалгасан. Буцаалтгүй гэдгийг ойлгож байна.",g_h:"Үйлчилгээний нөхцөлтэй танилцана уу",g_p:"Сайтыг үргэлжлүүлэн ашиглахын тулд Үйлчилгээний нөхцөл, Нууцлалын бодлогыг уншиж зөвшөөрнө үү.",g_c:"Би нөхцөлийг уншиж, бүрэн зөвшөөрч байна",g_ok:"Зөвшөөрч орох",g_no:"Татгалзах",g_bye:"Нөхцөлийг зөвшөөрөөгүй тул сайтыг ашиглах боломжгүй. Хуудсыг хааж болно.",g_back:"Буцаж нөхцөл унших"},
+en:{
+nav_home:"Home",nav_shop:"Shop",nav_deals:"Weekly deals",nav_member:"Membership",login:"Log in",acc:"My account",
+eyebrow:"Independent distributor",h1a:"Start your healthy life",h1b:"from today.",lead:"Free to register. Save favorites, become a member and save up to 30%.",cta1:"Browse shop",cta2:"Register free",
+s1:"Products",s2:"Member discount",s3:"Order handling",jar:"Healthy day",
+wk:"This week",deals_h:"Weekly highlighted deals",deals_p:"Limited time. For every registered user.",
+best_h:"Popular products",best_p:"Most ordered",all:"View all",
+how_h:"How it works",st1:"Register",st1p:"Free, 1 minute.",st2:"Add to cart",st2p:"Save favorites and pick.",st3:"Pay by QPay",st3p:"With a unique code.",st4:"Receive",st4p:"We confirm your order.",
+mem_e:"GreenShop Club",mem_h:"Join the club: 25% off, up to 30% with the monthly goal",m1:"25% permanent discount on all products",m2:"Collect 2,500 points a month for an extra 5%",m3:"Better price on weekly deals",m4:"Priority orders",once:"one-time",
+join:"Become a member",joined:"You are a member ✓",prog_h:"Monthly points",prog_n:"{n} pts to go — unlocks extra {b}% off",prog_d:"Goal reached! Extra discount active 🎉",prog_g:"Log in to see your monthly points.",
+shop_p:"All prices aligned with official pricing.",so1:"Popular",so2:"Price ↑",so3:"Price ↓",search:"Search...",
+add:"Add to cart",view:"Details",cart:"Cart",empty:"Cart is empty",sub:"Subtotal",disc:"Discount",ship:"Delivery",free:"Free",total:"Total",checkout:"Pay now",
+guest:"Member price",save:"Members save {x}₮",deal:"-{n}% DEAL",hot:"POPULAR",added:"Added to cart",favs:"Saved products",orders:"My orders",noOrd:"No orders yet",noFav:"Nothing saved",logout:"Log out",
+reg:"Register",lgn:"Log in",name:"Name",email:"Email",phone:"Phone",pass:"Password",have:"Have an account? Log in",nohave:"New here? Register",wel:"Welcome",
+pay_h:"QPay payment",pay_p:"You MUST write this code in the transfer note:",copy:"Copy",copied:"Copied ✓",paid:"I have paid",pay_amt:"Amount",qr_ph:"QPay image goes here",pend:"Pending",ok:"Paid",thanks:"Thanks! We'll verify the payment and confirm.",
+memPay:"Membership payment",loginFirst:"Please log in first",pts:"pts",
+foot:"© GreenShop · Independent Herbalife member. Not Herbalife the company and not an official site. Products do not treat diseases.",terms:"Terms of Service",nr_note:"⚠ Payments are NON-REFUNDABLE. Please choose carefully.",nr_chk:"I checked the products, quantities and total, and understand there are no refunds.",g_h:"Please review our Terms of Service",g_p:"To continue, read and accept the Terms of Service and Privacy Policy.",g_c:"I have read and fully accept the terms",g_ok:"Accept & enter",g_no:"Decline",g_bye:"You declined the terms, so the site cannot be used. You may close this page.",g_back:"Read terms again"}};
+/* ===== state ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let lang=LS.get("lang","mn"), cart=LS.get("cart",{}), favs=LS.get("favs",[]), user=LS.get("user",null), orders=LS.get("orders",[]), cat="all";
+const t=k=>T[lang][k]||k;
+const fmt=n=>Math.round(n).toLocaleString("en-US")+"₮";
+const rnd=n=>Math.round(n/100)*100;
+const monthKey=()=>new Date().toISOString().slice(0,7);
+/* ===== pricing ===== */
+const guestPrice=p=>rnd(p.retail*(1+CONFIG.MARKUP));
+const floorPrice=p=>Math.ceil(p.cost*(1+CONFIG.MIN_MARGIN)/100)*100; // never sell below cost + MIN_MARGIN
+function weekSeed(){const d=new Date(),j=new Date(d.getFullYear(),0,1);return d.getFullYear()*100+Math.ceil(((d-j)/864e5+j.getDay()+1)/7)}
+function weeklyDeals(){ // 1 bestseller hook + 2 slowest movers, 20-30% off, stable per week
+  const s=[...PRODUCTS].sort((a,b)=>b.sales-a.sales), w=weekSeed();
+  const pick=[s[0],s[s.length-1],s[s.length-2]], pct=i=>20+((w*(i+3))%11); // 20..30
+  return pick.map((p,i)=>({id:p.id,pct:pct(i)}));
+}
+const dealOf=id=>weeklyDeals().find(d=>d.id===id);
+const isMember=()=>user&&user.member;
+const bonusOn=()=>user&&user.pts&&user.pts.m===monthKey()&&user.pts.v>=CONFIG.GOAL_PTS;
+function price(p){ // returns {final, guest, tag}
+  const g=guestPrice(p), d=dealOf(p.id);
+  let f=g,tag="";
+  if(d&&user){f=Math.max(rnd(g*(1-d.pct/100)),floorPrice(p));tag="deal"}
+  if(isMember()){const m=Math.max(rnd(g*(1-CONFIG.MEMBER_DISC-(bonusOn()?CONFIG.BONUS_DISC:0))),floorPrice(p)); if(m<=f){f=m;tag="member"}}
+  return{final:f,guest:g,tag,deal:d};
+}
+/* ===== render ===== */
+const unit=lang=>lang;
+function cardHTML(p,i=0){
+  const pr=price(p),d=dealOf(p.id),n=p[lang],g=guestPrice(p),mem=Math.max(rnd(g*(1-CONFIG.MEMBER_DISC)),floorPrice(p));
+  const top=[...PRODUCTS].sort((a,b)=>b.sales-a.sales)[0].id===p.id;
+  return `<article class="card rv" style="--i:${i}">
+   <div class="thumb" onclick="go('product/${p.id}')">${d&&user?`<span class="tag">${t("deal").replace("{n}",d.pct)}</span>`:top?`<span class="tag g">${t("hot")}</span>`:""}
+    <div class="pic">${p.e}</div>
+    <button class="fav ${favs.includes(p.id)?"on":""}" onclick="event.stopPropagation();fav('${p.id}',this)" aria-label="fav"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></button></div>
+   <div class="cb"><span class="cat">${CATS[p.cat][lang==="mn"?0:1]}</span><h3>${n[0]}</h3><p>${n[1]}</p>
+    <div class="pr"><b>${fmt(pr.final)}</b>${pr.final<g?`<s>${fmt(g)}</s>`:""}${!isMember()?`<span class="mp">${t("guest")}: ${fmt(mem)} · ${t("save").replace("{x}",(g-mem).toLocaleString("en-US"))}</span>`:""}</div>
+    <div class="row"><button class="btn sm" onclick="addCart('${p.id}',event)">${t("add")}</button><button class="btn ghost sm" onclick="go('product/${p.id}')">${t("view")}</button></div></div></article>`;
+}
+function renderHome(){
+  $("#dealGrid").innerHTML=weeklyDeals().map((d,i)=>cardHTML(PRODUCTS.find(p=>p.id===d.id),i)).join("");
+  $("#bestGrid").innerHTML=[...PRODUCTS].sort((a,b)=>b.sales-a.sales).slice(0,4).map(cardHTML).join("");
+  $("#memPrice").textContent=fmt(CONFIG.MEMBER_FEE);
+  $("#memBtn").textContent=isMember()?t("joined"):t("join"); $("#memBtn").disabled=!!isMember();
+}
+function renderShop(){
+  $("#chips").innerHTML=Object.keys(CATS).map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${CATS[c][lang==="mn"?0:1]}</button>`).join("");
+  const q=$("#q").value.toLowerCase(), s=$("#sort").value;
+  let l=PRODUCTS.filter(p=>(cat==="all"||p.cat===cat)&&(p[lang][0]+p[lang][1]).toLowerCase().includes(q));
+  l.sort((a,b)=>s==="lo"?price(a).final-price(b).final:s==="hi"?price(b).final-price(a).final:b.sales-a.sales);
+  $("#shopGrid").innerHTML=l.map(cardHTML).join("");observe();
+}
+function renderProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id); if(!p)return go("shop");
+  const pr=price(p),n=p[lang];
+  $("#pdBox").innerHTML=`<div class="pd"><div class="big">${p.e}</div><div>
+   <span class="eyebrow">${CATS[p.cat][lang==="mn"?0:1]}</span><h2>${n[0]}</h2><p class="mut">${n[1]}</p>
+   <ul><li>${lang==="mn"?"Хэрэглэх заавар (удахгүй)":"Usage instructions (coming)"}</li><li>${lang==="mn"?"Давуу талууд (удахгүй)":"Benefits (coming)"}</li><li>${p.pv} ${t("pts")}</li></ul>
+   <div class="pr"><b style="font-size:32px">${fmt(pr.final)}</b>${pr.final<pr.guest?`<s>${fmt(pr.guest)}</s>`:""}</div>
+   <div class="row" style="max-width:380px;margin-top:18px"><button class="btn" onclick="addCart('${p.id}',event)">${t("add")}</button><button class="btn ghost" onclick="fav('${p.id}')">♥</button></div></div></div>`;
+}
+function progHTML(){
+  const v=user&&user.pts&&user.pts.m===monthKey()?user.pts.v:0,pc=Math.min(100,v/CONFIG.GOAL_PTS*100);
+  if(!user)return `<h3>${t("prog_h")}</h3><p class="mut" style="margin-top:8px">${t("prog_g")}</p>`;
+  return `<h3>${t("prog_h")}</h3><div class="bar"><i style="width:0" data-w="${pc}"></i></div>
+   <div class="ticks"><span>0</span><span>${Math.round(v)} / ${CONFIG.GOAL_PTS} ${t("pts")}</span><span>${CONFIG.GOAL_PTS}</span></div>
+   <p class="mut" style="margin-top:12px">${v>=CONFIG.GOAL_PTS?t("prog_d"):t("prog_n").replace("{n}",Math.ceil(CONFIG.GOAL_PTS-v)).replace("{b}",CONFIG.BONUS_DISC*100)}</p>`;
+}
+function renderProg(){$("#progBox").innerHTML=progHTML();$("#progBox2").innerHTML=progHTML();setTimeout(()=>$$(".bar>i").forEach(i=>i.style.width=i.dataset.w+"%"),150)}
+function renderAccount(){
+  if(!user)return openAuth();
+  $("#accName").textContent=t("wel")+", "+user.name;$("#accSub").textContent=user.email;
+  $("#accMem").innerHTML=`<h2>${isMember()?t("joined"):t("mem_h")}</h2><p class="mut" style="margin:10px 0 16px">${isMember()?"":fmt(CONFIG.MEMBER_FEE)}</p>${isMember()?"":`<button class="btn" onclick="buyMember()">${t("join")}</button>`}`;
+  $("#favGrid").innerHTML=favs.length?favs.map((id,i)=>cardHTML(PRODUCTS.find(p=>p.id===id),i)).join(""):`<p class="mut">${t("noFav")}</p>`;
+  const mine=orders.filter(o=>o.email===user.email);
+  $("#orderList").innerHTML=mine.length?mine.map(o=>`<div class="step" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>${o.code}</b><p>${new Date(o.at).toLocaleString()} · ${o.kind==="member"?t("memPay"):o.items}</p></div><div style="text-align:right"><b>${fmt(o.total)}</b><p>${o.status==="paid"?t("ok"):t("pend")}</p></div></div>`).join(""):`<p class="mut">${t("noOrd")}</p>`;
+  observe();
+}
+function applyLang(){
+  document.documentElement.lang=lang;
+  $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+  $("#lang").dataset.l=lang;$$("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("#accBtn").textContent=user?t("acc"):t("login");
+  $("#sort").options[0].text=t("so1");$("#sort").options[1].text=t("so2");$("#sort").options[2].text=t("so3");
+  renderAll();
+}
+function renderAll(){renderHome();renderShop();renderCart();renderProg();const r=route();if(r[0]==="product")renderProduct(r[1]);if(r[0]==="account")renderAccount();observe();startCount()}
+/* ===== router ===== */
+function route(){return(location.hash.slice(1)||"home").split("/")}
+function go(h){location.hash=h}
+function show(){
+  const r=route(),pg=["shop","product","account"].includes(r[0])?r[0]:"home";
+  $$(".page").forEach(p=>p.classList.remove("on"));$("#p-"+pg).classList.add("on");
+  $$("nav.links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+r[0]));
+  if(r[0]==="product")renderProduct(r[1]);if(r[0]==="account")renderAccount();
+  if(["deals","membership"].includes(r[0])){setTimeout(()=>{const e=document.getElementById(r[0]);e&&e.scrollIntoView({behavior:"smooth"})},60)}else scrollTo({top:0});
+  closeAll();observe();
+}
+addEventListener("hashchange",show);
+/* ===== cart ===== */
+function addCart(id,ev){
+  cart[id]=(cart[id]||0)+1;LS.set("cart",cart);renderCart();toast(t("added"));
+  if(ev&&ev.target){const b=ev.target.getBoundingClientRect(),c=$("#cartBtn").getBoundingClientRect(),f=document.createElement("div");f.className="fly";f.style.left=b.left+b.width/2+"px";f.style.top=b.top+"px";document.body.appendChild(f);
+   f.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${c.left-b.left}px,${c.top-b.top}px) scale(.3)`,opacity:.4}],{duration:700,easing:"cubic-bezier(.5,-.3,.5,1)"}).onfinish=()=>{f.remove();const n=$("#cartN");n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump")}}
+}
+function totals(){let g=0,f=0,pts=0;Object.entries(cart).forEach(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id),pr=price(p);g+=pr.guest*q;f+=pr.final*q;pts+=p.pv*q});const ship=f>=CONFIG.FREE_SHIP||f===0?0:5000;return{g,f,pts,ship,total:f+ship}}
+function renderCart(){
+  const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0);$("#cartN").textContent=n;$("#favN").textContent=favs.length;
+  $("#cartList").innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),pr=price(p);return `<div class="li"><div class="e">${p.e}</div><div class="m"><b>${p[lang][0]}</b><br><small>${fmt(pr.final)}</small></div><div class="q"><button onclick="qty('${id}',-1)">−</button><b>${cart[id]}</b><button onclick="qty('${id}',1)">+</button></div></div>`}).join(""):`<p class="mut" style="text-align:center;margin-top:60px">${t("empty")}</p>`;
+  const T_=totals();
+  $("#cartFoot").innerHTML=ids.length?`<div class="tot"><span>${t("sub")}</span><span>${fmt(T_.g)}</span></div><div class="tot"><span>${t("disc")}</span><span>−${fmt(T_.g-T_.f)}</span></div><div class="tot"><span>${t("ship")}</span><span>${T_.ship?fmt(T_.ship):t("free")}</span></div><div class="bar" style="height:8px"><i style="width:${Math.min(100,T_.f/CONFIG.FREE_SHIP*100)}%"></i></div><div class="tot b"><span>${t("total")}</span><span>${fmt(T_.total)}</span></div><p class="mut" style="font-size:12px;margin-top:8px">${t("nr_note")}</p><button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkout()">${t("checkout")}</button>`:"";
+}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];LS.set("cart",cart);renderCart()}
+function fav(id,el){const i=favs.indexOf(id);i>=0?favs.splice(i,1):favs.push(id);LS.set("favs",favs);$("#favN").textContent=favs.length;
+  if(el){el.classList.toggle("on")}else renderAll();
+  api("fav",{email:user&&user.email,favs})}
+/* ===== unique codes ===== */
+const ALPHA="23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // no 0/O/1/I
+function newCode(){
+  const used=new Set(orders.map(o=>o.code));let c;
+  do{const b=crypto.getRandomValues(new Uint8Array(6));let s="";b.forEach(x=>s+=ALPHA[x%32]);
+    let k=0;[...s].forEach((ch,i)=>k+=ALPHA.indexOf(ch)*(i+1));c=`${CONFIG.CODE_PREFIX}-${s}${ALPHA[k%32]}`}while(used.has(c));
+  return c; // server (Code.gs) re-checks uniqueness and may replace it
+}
+/* ===== api (demo = localStorage; real = Apps Script) ===== */
+async function api(action,data){
+  if(!CONFIG.API_URL)return{ok:true,demo:true};
+  try{const r=await fetch(CONFIG.API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action,...data})});return await r.json()}catch(e){return{ok:false}}
+}
+/* ===== checkout / pay ===== */
+function openModal(h){$("#mbody").innerHTML=h;$("#modal").classList.add("on");$("#veil").classList.add("on")}
+function closeAll(){$("#modal").classList.remove("on");$("#drawer").classList.remove("on");$("#veil").classList.remove("on")}
+function checkout(){
+  if(!user){closeAll();return openAuth()}
+  const T_=totals(),items=Object.entries(cart).map(([id,q])=>PRODUCTS.find(p=>p.id===id)[lang][0]+" ×"+q).join(", ");
+  payModal({kind:"shop",total:T_.total,items,pts:T_.pts,cart:{...cart}});
+}
+function buyMember(){if(!user)return openAuth();payModal({kind:"member",total:CONFIG.MEMBER_FEE,items:t("memPay"),pts:0})}
+async function payModal(o){
+  const code=newCode();
+  const order={...o,code,email:user.email,name:user.name,phone:user.phone||"",at:Date.now(),status:"pending",terms:acc()};
+  orders.unshift(order);LS.set("orders",orders);
+  const res=await api("order",{order});if(res.code)order.code=res.code;
+  const c=order.code;
+  openModal(`<h3>${t("pay_h")}</h3><p class="mut">${t("pay_amt")}: <b>${fmt(o.total)}</b></p>
+   <div class="qr">${CONFIG.QPAY_IMG?`<img src="${CONFIG.QPAY_IMG}" alt="QPay">`:t("qr_ph")}</div>
+   <p class="mut" style="text-align:center">${t("pay_p")}</p>
+   <div class="code">${[...c].map((ch,i)=>`<span style="animation-delay:${i*70}ms">${ch}</span>`).join("")}</div>
+   <p style="background:#fff3e0;color:#9a4b00;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:10px">${t("nr_note")}</p><label style="display:flex;gap:10px;font-size:13px;margin-bottom:12px;cursor:pointer"><input type="checkbox" id="nrc" style="margin-top:3px;accent-color:var(--green)"><span>${t("nr_chk")}</span></label><div style="display:grid;gap:10px"><button class="btn ghost" id="cp">${t("copy")}</button><button class="btn" id="ip" disabled style="opacity:.5">${t("paid")}</button></div>`);
+  $("#nrc").onchange=()=>{$("#ip").disabled=!$("#nrc").checked;$("#ip").style.opacity=$("#nrc").checked?1:.5};
+  $("#cp").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c);$("#cp").textContent=t("copied")};
+  $("#ip").onclick=async()=>{
+    await api("claimPaid",{code:c,email:user.email});
+    if(CONFIG.API_URL===""){ // DEMO ONLY: simulate admin confirming. Real shop: you confirm in the Sheet.
+      order.status="paid";confirmPaid(order);
+    }
+    LS.set("orders",orders);if(o.kind==="shop"){cart={};LS.set("cart",cart)}
+    $("#mbody").innerHTML=`<h3>✓</h3><p class="mut">${t("thanks")}</p><div class="code">${c}</div>`;renderAll();
+  };
+}
+function confirmPaid(order){ // called when status becomes paid
+  if(order.kind==="member"){user.member=true;}
+  else{const m=monthKey();if(!user.pts||user.pts.m!==m)user.pts={m,v:0};user.pts.v+=order.pts||0}
+  LS.set("user",user);
+}
+/* ===== auth (demo local; swap for Firebase Auth later) ===== */
+function openAuth(mode="reg"){
+  const reg=mode==="reg";
+  openModal(`<h3>${reg?t("reg"):t("lgn")}</h3><div class="fld">${reg?`<input id="an" placeholder="${t("name")}"><input id="ap" placeholder="${t("phone")}" inputmode="tel">`:""}<input id="ae" type="email" placeholder="${t("email")}"><input id="aw" type="password" placeholder="${t("pass")}"></div>
+   <button class="btn" style="width:100%;justify-content:center" id="as">${reg?t("reg"):t("lgn")}</button><p class="mut" style="margin-top:14px;text-align:center;cursor:pointer" id="at">${reg?t("have"):t("nohave")}</p>`);
+  $("#at").onclick=()=>openAuth(reg?"log":"reg");
+  $("#as").onclick=()=>{
+    const email=$("#ae").value.trim();if(!email||!$("#aw").value)return;
+    const db=LS.get("users",{});
+    if(reg){user={name:$("#an").value||email.split("@")[0],phone:$("#ap").value,email,member:false,pts:null};db[email]=user}
+    else user=db[email]||{name:email.split("@")[0],email,member:false,pts:null};
+    LS.set("users",db);LS.set("user",user);closeAll();toast(t("wel")+", "+user.name);applyLang();go("account");
+  };
+}
+$("#accBtn").onclick=()=>user?go("account"):openAuth("log");
+$("#logout").onclick=()=>{user=null;LS.set("user",null);applyLang();go("home")};
+$("#heroJoin").onclick=()=>user?go("account"):openAuth();
+$("#memBtn").onclick=buyMember;
+/* ===== ui wiring ===== */
+$("#lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.l;LS.set("lang",lang);document.body.animate([{opacity:.4},{opacity:1}],{duration:500,easing:"ease-out"});applyLang()};
+$("#cartBtn").onclick=()=>{$("#drawer").classList.add("on");$("#veil").classList.add("on")};
+$("#closeCart").onclick=closeAll;$("#veil").onclick=closeAll;$("#mx").onclick=closeAll;
+$("#favBtn").onclick=()=>user?go("account"):openAuth();
+$("#q").oninput=renderShop;$("#sort").onchange=renderShop;
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(b){cat=b.dataset.c;renderShop()}};
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2000)}
+/* reveal on scroll */
+let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv:not(.in)").forEach(e=>io.observe(e))}
+/* count-up */
+function startCount(){$$("[data-count]").forEach(el=>{const to=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
+/* weekly countdown (to next Monday 00:00) */
+const prev={};
+function tick(){
+  const n=new Date(),nx=new Date(n);nx.setDate(n.getDate()+((8-n.getDay())%7||7));nx.setHours(0,0,0,0);
+  let s=Math.floor((nx-n)/1000);const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+  const L=lang==="mn"?{d:"өдөр",h:"цаг",m:"мин",s:"сек"}:{d:"days",h:"hrs",m:"min",s:"sec"};
+  const box=$("#cd");if(!box.children.length)box.innerHTML=Object.keys(v).map(k=>`<div><b id="c${k}"></b><small data-k="${k}"></small></div>`).join("");
+  Object.keys(v).forEach(k=>{const b=$("#c"+k),x=String(v[k]).padStart(2,"0");if(prev[k]!==x){b.innerHTML=`<span>${x}</span>`;prev[k]=x}$(`small[data-k=${k}]`).textContent=L[k]})
+}
+setInterval(tick,1000);
+/* ===== terms gate (clickwrap) — acceptance is recorded with the version + time ===== */
+function gateText(){$("#gh").textContent=t("g_h");$("#gp").textContent=t("g_p");$("#gl").textContent=t("g_c");$("#gt").textContent=t("terms");$("#gok").textContent=t("g_ok");$("#gno").textContent=t("g_no");$("#gb").textContent=t("g_bye");$("#gback").textContent=t("g_back")}
+const acc=()=>{const a=LS.get("terms",null);return a&&a.v===CONFIG.TERMS_VER?a:null};
+function gate(){
+  if(acc())return;gateText();$("#gate").style.display="grid";
+  $("#gc").onchange=()=>{$("#gok").disabled=!$("#gc").checked;$("#gok").style.opacity=$("#gc").checked?1:.5};
+  $("#gok").onclick=()=>{LS.set("terms",{v:CONFIG.TERMS_VER,at:new Date().toISOString()});$("#gate").style.display="none"};
+  $("#gno").onclick=()=>{$("#gMain").style.display="none";$("#gBye").style.display="block"};
+  $("#gback").onclick=()=>{$("#gBye").style.display="none";$("#gMain").style.display="block"};
+}
+applyLang();tick();show();gate();
+</script>
+</body>
+</html>
