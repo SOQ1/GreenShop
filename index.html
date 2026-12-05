@@ -204,7 +204,7 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
       <h1><span class="mask"><span data-t="h1a"></span></span><span class="mask"><span data-t="h1b"></span></span></h1>
       <p class="lead" data-t="lead"></p>
       <div class="cta"><a class="btn" href="#shop" data-t="cta1"></a><button class="btn ghost" id="heroJoin" data-t="cta2"></button></div>
-      <div class="stats"><div><b data-count="120">0</b><span data-t="s1"></span></div><div><b data-count="30" data-suf="%">0</b><span data-t="s2"></span></div><div><b data-count="24" data-suf="ц">0</b><span data-t="s3"></span></div></div>
+      <div class="stats"><div><b data-count="0" id="cntP">0</b><span data-t="s1"></span></div><div><b data-count="30" data-suf="%">0</b><span data-t="s2"></span></div><div><b data-count="5">0</b><span data-t="s3"></span></div></div>
     </div>
     <div class="orb">
       <div class="blob"></div>
@@ -283,6 +283,8 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-si
 <div class="modal" id="modal"><button class="x" id="mx">✕</button><div id="mbody"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="products.js"></script>
+<script src="details.js"></script>
 <script>
 /* ===== CONFIG: tune everything here ===== */
 const CONFIG={
@@ -298,22 +300,14 @@ const CONFIG={
   QPAY_IMG:"img/qpay.webp",   // direct bank QPay QR (replace by merchant-API invoice QR later)
   QPAY_NAME:"GreenShop"
 };
-/* Products read from Book 1 (official Herbalife Mongolia screenshots). retail = "Жижиглэнгийн үнэ", cost = "Таны үнэ" (YOUR purchase price), pv = "Оноо".
-   sales = popularity guess for the weekly-deal picker (replace with real sales). v:false = name partly unreadable in the screenshot, verify. */
-const PRODUCTS=[
- {id:"149K",e:"🍫",cat:"bar",retail:79215,cost:69672.5,pv:7.55,sales:70,mn:["H24 Achieve уургийн батончик — Шоколадны үйрмэгтэй жигнэмэгийн амт","Нэг хайрцагт 6 батончик."],en:["H24 Achieve Protein Bar — Chocolate Chip Cookie","Box of 6 bars."]},
- {id:"150K",e:"🍫",cat:"bar",retail:79215,cost:69672.5,pv:7.55,sales:55,mn:["H24 Achieve уургийн батончик — Хар шоколадны амт","Нэг хайрцагт 6 батончик."],en:["H24 Achieve Protein Bar — Dark Chocolate","Box of 6 bars."]},
- {id:"0260",e:"🍋",cat:"bar",retail:80739,cost:71013,pv:7.7,sales:20,mn:["Уургийн батончик — Цитрус нимбэг","Нэг хайрцаг."],en:["Protein Bar — Citrus Lemon","One box."]},
- {id:"4473",e:"🥛",cat:"shake",retail:81330,cost:62845.75,pv:14,sales:90,mn:["Формула 1 Экспресс — Цангис болон цагаан шоколад","392 г · 7 батончик × 56 г."],en:["Formula 1 Express — Cranberry & White Chocolate","392 g · 7 bars × 56 g."]},
- {id:"F1E",e:"🥤",cat:"shake",retail:119248,cost:92146,pv:20.15,sales:45,mn:["Ф1 Оройн коктейль","Оройн хоолны коктейль."],en:["F1 Evening Shake","Evening meal shake."]},
- {id:"PRT",e:"🥞",cat:"shake",retail:117242,cost:94800.5,pv:20,sales:15,v:false,mn:["Уураг бэлдэц 480 г","Нэр бүрэн уншигдаагүй — баталгаажуулна."],en:["Protein mix 480 g","Name partly unreadable — verify."]}
-];
-const CATS={all:["Бүгд","All"],bar:["Батончик","Bars"],shake:["Коктейль","Shakes"]};
+/* PRODUCTS come from products.js (generated from Book 1). retail=official price, cost=YOUR purchase price. */
+const PRODUCTS=window.PRODUCTS;const DETAILS=window.DETAILS||{};
+const CATS={all:["Бүгд","All"],shake:["Коктейль","Shakes"],bar:["Батончик","Bars & snacks"],tea:["Цай & ундаа","Tea & drinks"],vit:["Нэмэлт","Supplements"],skin:["Арьс","Skin"]};
 /* ===== i18n ===== */
 const T={mn:{
 nav_home:"Нүүр",nav_shop:"Дэлгүүр",nav_deals:"7 хоногийн хямдрал",nav_member:"Гишүүнчлэл",login:"Нэвтрэх",acc:"Миний бүртгэл",
 eyebrow:"Хараат бус түгээгч",h1a:"Эрүүл амьдралаа",h1b:"өнөөдрөөс эхлээрэй.",lead:"Бүртгүүлэхэд үнэгүй. Дуртай бүтээгдэхүүнээ хадгалж, гишүүн болоод 30% хүртэл хэмнээрэй.",cta1:"Дэлгүүр үзэх",cta2:"Үнэгүй бүртгүүлэх",
-s1:"Бүтээгдэхүүн",s2:"Гишүүний хөнгөлөлт",s3:"Хүргэлт хүлээн авалт",jar:"Эрүүл өдөр",
+s1:"Бүтээгдэхүүн",s2:"Гишүүний хөнгөлөлт хүртэл",s3:"Ангилал",jar:"Эрүүл өдөр",
 wk:"Энэ 7 хоног",deals_h:"7 хоногийн онцлох хямдрал",deals_p:"Хязгаартай хугацаа. Бүртгэлтэй хэрэглэгч бүрт.",
 best_h:"Эрэлттэй бүтээгдэхүүн",best_p:"Хамгийн их захиалагддаг",all:"Бүгдийг үзэх",
 how_h:"Хэрхэн ажилладаг вэ",st1:"Бүртгүүлэх",st1p:"Үнэгүй, 1 минут.",st2:"Сагсанд нэмэх",st2p:"Дуртайгаа хадгалаад сонгоно.",st3:"QPay-ээр төлөх",st3p:"Өвөрмөц кодтойгоор.",st4:"Хүлээн авах",st4p:"Бид захиалгыг баталгаажуулна.",
@@ -325,11 +319,11 @@ guest:"Гишүүний үнэ",save:"Гишүүнд {x}₮ хэмнэнэ",deal
 reg:"Бүртгүүлэх",lgn:"Нэвтрэх",name:"Нэр",email:"И-мэйл",phone:"Утас",pass:"Нууц үг",have:"Бүртгэлтэй юу? Нэвтрэх",nohave:"Шинэ хэрэглэгч? Бүртгүүлэх",wel:"Тавтай морил",
 pay_h:"QPay төлбөр",pay_p:"Гүйлгээний утга дээр доорх кодыг ЗААВАЛ бичнэ үү:",copy:"Хуулах",copied:"Хуулсан ✓",paid:"Би төлсөн",pay_amt:"Төлөх дүн",qr_ph:"QPay зураг энд орно",pend:"Хүлээгдэж байна",ok:"Төлөгдсөн",thanks:"Баярлалаа! Бид гүйлгээг шалгаад баталгаажуулна.",
 memPay:"Гишүүнчлэлийн төлбөр",loginFirst:"Эхлээд нэвтэрнэ үү",pts:"оноо",
-foot:"© GreenShop · Herbalife-ийн хараат бус гишүүн. Herbalife компани биш, албан ёсны сайт биш. Бүтээгдэхүүн өвчин эмчлэхгүй.",terms:"Үйлчилгээний нөхцөл",nr_note:"⚠ Төлсөн төлбөр БУЦААГДАХГҮЙ. Сонголтоо сайн нягтлаарай.",nr_chk:"Бүтээгдэхүүн, тоо ширхэг, дүнгээ шалгасан. Буцаалтгүй гэдгийг ойлгож байна.",g_h:"Үйлчилгээний нөхцөлтэй танилцана уу",g_p:"Сайтыг үргэлжлүүлэн ашиглахын тулд Үйлчилгээний нөхцөл, Нууцлалын бодлогыг уншиж зөвшөөрнө үү.",g_c:"Би нөхцөлийг уншиж, бүрэн зөвшөөрч байна",g_ok:"Зөвшөөрч орох",g_no:"Татгалзах",g_bye:"Нөхцөлийг зөвшөөрөөгүй тул сайтыг ашиглах боломжгүй. Хуудсыг хааж болно.",g_back:"Буцаж нөхцөл унших"},
+foot:"© GreenShop · Herbalife-ийн хараат бус гишүүн. Herbalife компани биш, албан ёсны сайт биш. Бүтээгдэхүүн өвчин эмчлэхгүй.",terms:"Үйлчилгээний нөхцөл",dealhint:"Бүртгүүлвэл −{n}% хямдралтай",nr_note:"⚠ Төлсөн төлбөр БУЦААГДАХГҮЙ. Сонголтоо сайн нягтлаарай.",nr_chk:"Бүтээгдэхүүн, тоо ширхэг, дүнгээ шалгасан. Буцаалтгүй гэдгийг ойлгож байна.",g_h:"Үйлчилгээний нөхцөлтэй танилцана уу",g_p:"Сайтыг үргэлжлүүлэн ашиглахын тулд Үйлчилгээний нөхцөл, Нууцлалын бодлогыг уншиж зөвшөөрнө үү.",g_c:"Би нөхцөлийг уншиж, бүрэн зөвшөөрч байна",g_ok:"Зөвшөөрч орох",g_no:"Татгалзах",g_bye:"Нөхцөлийг зөвшөөрөөгүй тул сайтыг ашиглах боломжгүй. Хуудсыг хааж болно.",g_back:"Буцаж нөхцөл унших"},
 en:{
 nav_home:"Home",nav_shop:"Shop",nav_deals:"Weekly deals",nav_member:"Membership",login:"Log in",acc:"My account",
 eyebrow:"Independent distributor",h1a:"Start your healthy life",h1b:"from today.",lead:"Free to register. Save favorites, become a member and save up to 30%.",cta1:"Browse shop",cta2:"Register free",
-s1:"Products",s2:"Member discount",s3:"Order handling",jar:"Healthy day",
+s1:"Products",s2:"Member discount up to",s3:"Categories",jar:"Healthy day",
 wk:"This week",deals_h:"Weekly highlighted deals",deals_p:"Limited time. For every registered user.",
 best_h:"Popular products",best_p:"Most ordered",all:"View all",
 how_h:"How it works",st1:"Register",st1p:"Free, 1 minute.",st2:"Add to cart",st2p:"Save favorites and pick.",st3:"Pay by QPay",st3p:"With a unique code.",st4:"Receive",st4p:"We confirm your order.",
@@ -341,7 +335,7 @@ guest:"Member price",save:"Members save {x}₮",deal:"-{n}% DEAL",hot:"POPULAR",
 reg:"Register",lgn:"Log in",name:"Name",email:"Email",phone:"Phone",pass:"Password",have:"Have an account? Log in",nohave:"New here? Register",wel:"Welcome",
 pay_h:"QPay payment",pay_p:"You MUST write this code in the transfer note:",copy:"Copy",copied:"Copied ✓",paid:"I have paid",pay_amt:"Amount",qr_ph:"QPay image goes here",pend:"Pending",ok:"Paid",thanks:"Thanks! We'll verify the payment and confirm.",
 memPay:"Membership payment",loginFirst:"Please log in first",pts:"pts",
-foot:"© GreenShop · Independent Herbalife member. Not Herbalife the company and not an official site. Products do not treat diseases.",terms:"Terms of Service",nr_note:"⚠ Payments are NON-REFUNDABLE. Please choose carefully.",nr_chk:"I checked the products, quantities and total, and understand there are no refunds.",g_h:"Please review our Terms of Service",g_p:"To continue, read and accept the Terms of Service and Privacy Policy.",g_c:"I have read and fully accept the terms",g_ok:"Accept & enter",g_no:"Decline",g_bye:"You declined the terms, so the site cannot be used. You may close this page.",g_back:"Read terms again"}};
+foot:"© GreenShop · Independent Herbalife member. Not Herbalife the company and not an official site. Products do not treat diseases.",terms:"Terms of Service",dealhint:"Register to get −{n}% off",nr_note:"⚠ Payments are NON-REFUNDABLE. Please choose carefully.",nr_chk:"I checked the products, quantities and total, and understand there are no refunds.",g_h:"Please review our Terms of Service",g_p:"To continue, read and accept the Terms of Service and Privacy Policy.",g_c:"I have read and fully accept the terms",g_ok:"Accept & enter",g_no:"Decline",g_bye:"You declined the terms, so the site cannot be used. You may close this page.",g_back:"Read terms again"}};
 /* ===== state ===== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -379,7 +373,7 @@ function cardHTML(p,i=0){
     <div class="pic">${p.e}</div>
     <button class="fav ${favs.includes(p.id)?"on":""}" onclick="event.stopPropagation();fav('${p.id}',this)" aria-label="fav"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></button></div>
    <div class="cb"><span class="cat">${CATS[p.cat][lang==="mn"?0:1]}</span><h3>${n[0]}</h3><p>${n[1]}</p>
-    <div class="pr"><b>${fmt(pr.final)}</b>${pr.final<g?`<s>${fmt(g)}</s>`:""}${!isMember()?`<span class="mp">${t("guest")}: ${fmt(mem)} · ${t("save").replace("{x}",(g-mem).toLocaleString("en-US"))}</span>`:""}</div>
+    <div class="pr"><b>${fmt(pr.final)}</b>${pr.final<g?`<s>${fmt(g)}</s>`:""}${d&&!user?`<span class="mp" style="background:#fff3e0;color:#9a4b00">🔒 ${t("dealhint").replace("{n}",d.pct)}</span>`:""}${!isMember()?`<span class="mp">${t("guest")}: ${fmt(mem)} · ${t("save").replace("{x}",(g-mem).toLocaleString("en-US"))}</span>`:""}</div>
     <div class="row"><button class="btn sm" onclick="addCart('${p.id}',event)">${t("add")}</button><button class="btn ghost sm" onclick="go('product/${p.id}')">${t("view")}</button></div></div></article>`;
 }
 function renderHome(){
@@ -400,10 +394,18 @@ function renderProduct(id){
   const pr=price(p),n=p[lang];
   $("#pdBox").innerHTML=`<div class="pd"><div class="big">${p.e}</div><div>
    <span class="eyebrow">${CATS[p.cat][lang==="mn"?0:1]}</span><h2>${n[0]}</h2><p class="mut">${n[1]}</p>
-   <ul><li>${lang==="mn"?"Хэрэглэх заавар (удахгүй)":"Usage instructions (coming)"}</li><li>${lang==="mn"?"Давуу талууд (удахгүй)":"Benefits (coming)"}</li><li>${p.pv} ${t("pts")}</li></ul>
+   ${detailHTML(p)}
    <div class="pr"><b style="font-size:32px">${fmt(pr.final)}</b>${pr.final<pr.guest?`<s>${fmt(pr.guest)}</s>`:""}</div>
    <div class="row" style="max-width:380px;margin-top:18px"><button class="btn" onclick="addCart('${p.id}',event)">${t("add")}</button><button class="btn ghost" onclick="fav('${p.id}')">♥</button></div></div></div>`;
 }
+function detailHTML(p){const d=DETAILS[p.id];const pts=`<li>${p.pv} ${t("pts")} · SKU ${p.id}</li>`;
+  if(!d)return `<ul>${pts}<li>${lang==="mn"?"Дэлгэрэнгүй мэдээлэл удахгүй нэмэгдэнэ":"More details coming soon"}</li></ul>`;
+  const L=lang==="mn";let s="";
+  if(d.summary)s+=`<p class="mut" style="margin:6px 0">${d.summary}</p>`;
+  if(d.usage)s+=`<h4 style="margin-top:14px">${L?"Хэрэглэх заавар":"How to use"}</h4><p class="mut">${d.usage}</p>`;
+  if(d.benefits&&d.benefits.length)s+=`<h4 style="margin-top:14px">${L?"Давуу тал":"Benefits"}</h4><ul>${d.benefits.map(b=>`<li>${b}</li>`).join("")}</ul>`;
+  if(d.nutrition)s+=`<h4 style="margin-top:14px">${L?"Тэжээллэг чанар":"Nutrition"}</h4><p class="mut">${d.nutrition}</p>`;
+  return s+`<ul>${pts}</ul><p class="mut" style="font-size:12px">${L?"Хүнсний нэмэгдэл. Өвчин эмчлэхгүй.":"Dietary supplement. Not a medicine."}</p>`}
 function progHTML(){
   const v=user&&user.pts&&user.pts.m===monthKey()?user.pts.v:0,pc=Math.min(100,v/CONFIG.GOAL_PTS*100);
   if(!user)return `<h3>${t("prog_h")}</h3><p class="mut" style="margin-top:8px">${t("prog_g")}</p>`;
@@ -538,7 +540,7 @@ function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clea
 /* reveal on scroll */
 let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv:not(.in)").forEach(e=>io.observe(e))}
 /* count-up */
-function startCount(){$$("[data-count]").forEach(el=>{const to=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
+function startCount(){const cp=$("#cntP");if(cp)cp.dataset.count=PRODUCTS.length;$$("[data-count]").forEach(el=>{const to=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
 /* weekly countdown (to next Monday 00:00) */
 const prev={};
 function tick(){
