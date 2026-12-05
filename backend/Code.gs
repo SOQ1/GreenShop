@@ -124,7 +124,7 @@ function saveFavs(email, favs) {
  * Only the total is returned, never other customers' data.
  */
 function getPoints(phone) {
-  const norm = x => String(x || "").replace(/D/g, "").slice(-8);
+  const norm = x => String(x || "").replace(/\D/g, "").slice(-8);
   const p = norm(phone);
   if (p.length < 8) return { ok: false, error: "bad phone" };
   const s = SH().getSheetByName("Points");
