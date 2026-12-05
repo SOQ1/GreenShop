@@ -25,6 +25,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     if (d.action === "order") return out(createOrder(d.order));
     if (d.action === "claimPaid") return out(setCell(d.code, 10, new Date(), "CLAIMED"));
+    if (d.action === "points") return out(getPoints(d.phone));
     if (d.action === "fav") return out(saveFavs(d.email, d.favs));
     return out({ ok: false, error: "unknown action" });
   } catch (err) {
@@ -114,4 +115,22 @@ function saveFavs(email, favs) {
   const row = i < 0 ? n + 1 : i + 1;
   s.getRange(row, 1, 1, 2).setValues([[email, JSON.stringify(favs)]]);
   return { ok: true };
+}
+
+/**
+ * Lifetime points per phone number. You maintain the "Points" tab by hand:
+ *   Phone | Points | Note        (Phone = the 8-digit number the customer registered with)
+ * The site asks for the total by phone and unlocks the 1,000 / 2,500 point price tiers.
+ * Only the total is returned, never other customers' data.
+ */
+function getPoints(phone) {
+  const norm = x => String(x || "").replace(/D/g, "").slice(-8);
+  const p = norm(phone);
+  if (p.length < 8) return { ok: false, error: "bad phone" };
+  const s = SH().getSheetByName("Points");
+  if (!s || s.getLastRow() < 2) return { ok: true, points: 0 };
+  const rows = s.getRange(2, 1, s.getLastRow() - 1, 2).getValues();
+  let sum = 0;
+  rows.forEach(r => { if (norm(r[0]) === p) sum += Number(r[1]) || 0; });
+  return { ok: true, points: sum };
 }

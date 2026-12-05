@@ -17,6 +17,9 @@ The Gmail address must live ONLY in Apps Script, never in the website files.
 6. Status column: Data > Data validation > dropdown PENDING, CLAIMED, PAID, ORDERED, DELIVERED, CANCELLED.
 The sheet itself is private (only you). Visitors only ever talk to the web-app URL.
 
+## B2. Points by phone (tiers)
+Add a third tab `Points` with row 1: `Phone | Points | Note`. Add a row (or add to an existing one) whenever a customer buys; several rows for one phone are summed. Re-deploy the Apps Script (Deploy > Manage deployments > edit > New version). At 1,000 total points the customer sees price = your Herbalife price + 10%; at 2,500 the second tier (`TIER2_MARKUP` in `CONFIG`, placeholder 5%) applies. Until `API_URL` is set, points only exist in the visitor's own browser (demo).
+
 ## C. QPay merchant API (how to get it; verify details on QPay's current docs)
 Your current QR is a personal bank QR: it has no fixed amount and nothing tells the bank which order was paid,
 so you match codes by eye. The merchant API fixes that:

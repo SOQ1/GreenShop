@@ -80,8 +80,9 @@ h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(20,60,20,.35)}
-.thumb{position:relative;aspect-ratio:1/.82;background:linear-gradient(160deg,var(--soft),#e7f2cf);display:grid;place-items:center;overflow:hidden;cursor:pointer}
-.thumb .pic{font-size:64px;transition:transform .6s var(--ease)}
+.thumb{position:relative;aspect-ratio:1/.82;background:#f6f8f1;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.ph{width:100%;height:100%;object-fit:contain}.phb{width:100%;max-width:420px;border-radius:20px}.phc{width:44px;height:44px;object-fit:contain;border-radius:8px}
+.thumb .pic{width:100%;height:100%;display:grid;place-items:center;font-size:64px;transition:transform .6s var(--ease)}
 .card:hover .pic{transform:scale(1.14) rotate(-4deg)}
 .tag{position:absolute;top:12px;left:12px;background:var(--warn);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}
 .tag.g{background:var(--green)}
@@ -139,7 +140,7 @@ h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em}
 .db{flex:1;overflow:auto;padding:16px 20px}
 .df{padding:18px 20px;border-top:1px solid var(--line)}
 .li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);animation:fade .4s forwards;opacity:0}
-.li .e{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:12px}
+.li .e{font-size:30px;width:52px;height:52px;display:grid;place-items:center;background:#f6f8f1;border-radius:12px}
 .li div.m{flex:1;font-size:14px}.li div.m small{color:var(--mute)}
 .q{display:flex;align-items:center;gap:6px}
 .q button{width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:700}
@@ -162,7 +163,7 @@ h2{font-size:clamp(24px,3.2vw,34px);letter-spacing:-.025em}
 .page.on{display:block;animation:pg .7s var(--ease)}
 @keyframes pg{from{opacity:0;transform:translateY(18px)}}
 .pd{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:40px 0}
-.pd .big{aspect-ratio:1;border-radius:28px;background:linear-gradient(160deg,var(--soft),#e7f2cf);display:grid;place-items:center;font-size:150px}
+.pd .big{aspect-ratio:1;border-radius:28px;background:#f6f8f1;display:grid;place-items:center;font-size:150px}
 .pd h2{margin:10px 0}
 .pd ul{padding-left:18px;color:var(--mute);margin:8px 0 16px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;font-size:14px;z-index:90;transition:.5s var(--ease)}
@@ -296,6 +297,9 @@ const CONFIG={
   MEMBER_FEE:178000,
   GOAL_PTS:2500, BONUS_DISC:0.05,   // extra tier discount after hitting monthly points
   FREE_SHIP:150000,
+  TIER1_PTS:1000, TIER1_MARKUP:0.10,   // lifetime points >= 1000: price = your Herbalife price (cost) + 10%
+  TIER2_PTS:2500, TIER2_MARKUP:0.05,   // lifetime points >= 2500: lower price. PLACEHOLDER markup, update when new discount is decided
+
   CODE_PREFIX:"GS",
   QPAY_IMG:"img/qpay.webp",   // direct bank QPay QR (replace by merchant-API invoice QR later)
   QPAY_NAME:"GreenShop"
@@ -312,7 +316,7 @@ wk:"Энэ 7 хоног",deals_h:"7 хоногийн онцлох хямдрал
 best_h:"Эрэлттэй бүтээгдэхүүн",best_p:"Хамгийн их захиалагддаг",all:"Бүгдийг үзэх",
 how_h:"Хэрхэн ажилладаг вэ",st1:"Бүртгүүлэх",st1p:"Үнэгүй, 1 минут.",st2:"Сагсанд нэмэх",st2p:"Дуртайгаа хадгалаад сонгоно.",st3:"QPay-ээр төлөх",st3p:"Өвөрмөц кодтойгоор.",st4:"Хүлээн авах",st4p:"Бид захиалгыг баталгаажуулна.",
 mem_e:"GreenShop клуб",mem_h:"Клубийн гишүүн болж 25% хөнгөлөлт, сарын зорилтоор 30% хүртэл аваарай",m1:"Бүх бүтээгдэхүүнд 25% тогтмол хөнгөлөлт",m2:"Сар бүр 2,500 оноо цуглуулбал нэмэлт 5%",m3:"7 хоногийн хямдрал дээр илүү сайн үнэ",m4:"Тэргүүлэх захиалга",once:"нэг удаа",
-join:"Гишүүн болох",joined:"Та гишүүн ✓",prog_h:"Сарын оноо",prog_n:"{n} оноо дутуу — нэмэлт {b}% хөнгөлөлт нээгдэнэ",prog_d:"Зорилт биелсэн! Нэмэлт хөнгөлөлт идэвхжлээ 🎉",prog_g:"Нэвтэрч сарын онооны явцаа харна уу.",
+join:"Гишүүн болох",joined:"Та гишүүн ✓",prog_h:"Сарын оноо",prog_n:"{n} оноо дутуу — нэмэлт {b}% хөнгөлөлт нээгдэнэ",prog_d:"Зорилт биелсэн! Нэмэлт хөнгөлөлт идэвхжлээ 🎉",prog_g:"Нэвтэрч сарын онооны явцаа харна уу.",life_h:"Нийт цуглуулсан оноо",life_n:"Дараагийн үнийн түвшин хүртэл {n} оноо дутуу ({t} оноо)",life_d:"Хамгийн өндөр түвшинд хүрсэн 🎉",life_note:"1,000 оноонд нийлүүлэгчийн үнэ+10%, 2,500 оноонд бүр хямд үнэ нээгдэнэ. Оноог бүртгэлтэй утасны дугаараар тооцно.",
 shop_p:"Бүх үнэ албан ёсны үнэтэй уялдсан.",so1:"Эрэлттэй",so2:"Үнэ ↑",so3:"Үнэ ↓",search:"Хайх...",
 add:"Сагсанд нэм",view:"Дэлгэрэнгүй",cart:"Сагс",empty:"Сагс хоосон",sub:"Дүн",disc:"Хөнгөлөлт",ship:"Хүргэлт",free:"Үнэгүй",total:"Нийт",checkout:"Төлбөр төлөх",
 guest:"Гишүүний үнэ",save:"Гишүүнд {x}₮ хэмнэнэ",deal:"-{n}% ХЯМДРАЛ",hot:"ЭРЭЛТТЭЙ",added:"Сагсанд нэмэгдлээ",favs:"Хадгалсан бүтээгдэхүүн",orders:"Миний захиалга",noOrd:"Захиалга алга",noFav:"Хадгалсан алга",logout:"Гарах",
@@ -328,7 +332,7 @@ wk:"This week",deals_h:"Weekly highlighted deals",deals_p:"Limited time. For eve
 best_h:"Popular products",best_p:"Most ordered",all:"View all",
 how_h:"How it works",st1:"Register",st1p:"Free, 1 minute.",st2:"Add to cart",st2p:"Save favorites and pick.",st3:"Pay by QPay",st3p:"With a unique code.",st4:"Receive",st4p:"We confirm your order.",
 mem_e:"GreenShop Club",mem_h:"Join the club: 25% off, up to 30% with the monthly goal",m1:"25% permanent discount on all products",m2:"Collect 2,500 points a month for an extra 5%",m3:"Better price on weekly deals",m4:"Priority orders",once:"one-time",
-join:"Become a member",joined:"You are a member ✓",prog_h:"Monthly points",prog_n:"{n} pts to go — unlocks extra {b}% off",prog_d:"Goal reached! Extra discount active 🎉",prog_g:"Log in to see your monthly points.",
+join:"Become a member",joined:"You are a member ✓",prog_h:"Monthly points",prog_n:"{n} pts to go — unlocks extra {b}% off",prog_d:"Goal reached! Extra discount active 🎉",prog_g:"Log in to see your monthly points.",life_h:"Total points collected",life_n:"{n} pts to the next price tier ({t} pts)",life_d:"Top price tier reached 🎉",life_note:"1,000 pts unlocks a lower price, 2,500 pts an even lower one. Points are tracked by your registered phone number.",
 shop_p:"All prices aligned with official pricing.",so1:"Popular",so2:"Price ↑",so3:"Price ↓",search:"Search...",
 add:"Add to cart",view:"Details",cart:"Cart",empty:"Cart is empty",sub:"Subtotal",disc:"Discount",ship:"Delivery",free:"Free",total:"Total",checkout:"Pay now",
 guest:"Member price",save:"Members save {x}₮",deal:"-{n}% DEAL",hot:"POPULAR",added:"Added to cart",favs:"Saved products",orders:"My orders",noOrd:"No orders yet",noFav:"Nothing saved",logout:"Log out",
@@ -341,6 +345,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lang=LS.get("lang","mn"), cart=LS.get("cart",{}), favs=LS.get("favs",[]), user=LS.get("user",null), orders=LS.get("orders",[]), cat="all";
 const t=k=>T[lang][k]||k;
+const imgOf=(p,c)=>`<img class="${c}" src="img/p/${p.id}.webp" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${p.e}'))">`;
 const fmt=n=>Math.round(n).toLocaleString("en-US")+"₮";
 const rnd=n=>Math.round(n/100)*100;
 const monthKey=()=>new Date().toISOString().slice(0,7);
@@ -355,12 +360,16 @@ function weeklyDeals(){ // 1 bestseller hook + 2 slowest movers, 20-30% off, sta
 }
 const dealOf=id=>weeklyDeals().find(d=>d.id===id);
 const isMember=()=>user&&user.member;
+const life=()=>user?Number(user.life)||0:0;                       // lifetime points (owner lists them in the Sheet by phone)
+const tierOf=()=>life()>=CONFIG.TIER2_PTS?2:life()>=CONFIG.TIER1_PTS?1:0;
+const tierPrice=(p,tr)=>Math.max(Math.ceil(p.cost*(1+(tr===2?CONFIG.TIER2_MARKUP:CONFIG.TIER1_MARKUP))/100)*100,floorPrice(p));
 const bonusOn=()=>user&&user.pts&&user.pts.m===monthKey()&&user.pts.v>=CONFIG.GOAL_PTS;
 function price(p){ // returns {final, guest, tag}
   const g=guestPrice(p), d=dealOf(p.id);
   let f=g,tag="";
   if(d&&user){f=Math.max(rnd(g*(1-d.pct/100)),floorPrice(p));tag="deal"}
   if(isMember()){const m=Math.max(rnd(g*(1-CONFIG.MEMBER_DISC-(bonusOn()?CONFIG.BONUS_DISC:0))),floorPrice(p)); if(m<=f){f=m;tag="member"}}
+  const tr=tierOf(); if(tr){const tp=Math.min(tierPrice(p,tr),g); if(tp<f){f=tp;tag="tier"}}
   return{final:f,guest:g,tag,deal:d};
 }
 /* ===== render ===== */
@@ -370,7 +379,7 @@ function cardHTML(p,i=0){
   const top=[...PRODUCTS].sort((a,b)=>b.sales-a.sales)[0].id===p.id;
   return `<article class="card rv" style="--i:${i}">
    <div class="thumb" onclick="go('product/${p.id}')">${d&&user?`<span class="tag">${t("deal").replace("{n}",d.pct)}</span>`:top?`<span class="tag g">${t("hot")}</span>`:""}
-    <div class="pic">${p.e}</div>
+    <div class="pic">${imgOf(p,"ph")}</div>
     <button class="fav ${favs.includes(p.id)?"on":""}" onclick="event.stopPropagation();fav('${p.id}',this)" aria-label="fav"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></button></div>
    <div class="cb"><span class="cat">${CATS[p.cat][lang==="mn"?0:1]}</span><h3>${n[0]}</h3><p>${n[1]}</p>
     <div class="pr"><b>${fmt(pr.final)}</b>${pr.final<g?`<s>${fmt(g)}</s>`:""}${d&&!user?`<span class="mp" style="background:#fff3e0;color:#9a4b00">🔒 ${t("dealhint").replace("{n}",d.pct)}</span>`:""}${!isMember()?`<span class="mp">${t("guest")}: ${fmt(mem)} · ${t("save").replace("{x}",(g-mem).toLocaleString("en-US"))}</span>`:""}</div>
@@ -392,7 +401,7 @@ function renderShop(){
 function renderProduct(id){
   const p=PRODUCTS.find(x=>x.id===id); if(!p)return go("shop");
   const pr=price(p),n=p[lang];
-  $("#pdBox").innerHTML=`<div class="pd"><div class="big">${p.e}</div><div>
+  $("#pdBox").innerHTML=`<div class="pd"><div class="big">${imgOf(p,"phb")}</div><div>
    <span class="eyebrow">${CATS[p.cat][lang==="mn"?0:1]}</span><h2>${n[0]}</h2><p class="mut">${n[1]}</p>
    ${detailHTML(p)}
    <div class="pr"><b style="font-size:32px">${fmt(pr.final)}</b>${pr.final<pr.guest?`<s>${fmt(pr.guest)}</s>`:""}</div>
@@ -406,6 +415,13 @@ function detailHTML(p){const d=DETAILS[p.id];const pts=`<li>${p.pv} ${t("pts")} 
   if(d.benefits&&d.benefits.length)s+=`<h4 style="margin-top:14px">${L?"Давуу тал":"Benefits"}</h4><ul>${d.benefits.map(b=>`<li>${b}</li>`).join("")}</ul>`;
   if(d.nutrition)s+=`<h4 style="margin-top:14px">${L?"Тэжээллэг чанар":"Nutrition"}</h4><p class="mut">${d.nutrition}</p>`;
   return s+`<ul>${pts}</ul><p class="mut" style="font-size:12px">${L?"Хүнсний нэмэгдэл. Өвчин эмчлэхгүй.":"Dietary supplement. Not a medicine."}</p>`}
+function lifeHTML(){
+  if(!user)return "";const v=life(),T1=CONFIG.TIER1_PTS,T2=CONFIG.TIER2_PTS,pc=Math.min(100,v/T2*100),L=lang==="mn";
+  const nxt=v<T1?T1:v<T2?T2:0;
+  return `<h3 style="margin-top:22px">${t("life_h")}</h3><div class="bar"><i style="width:0" data-w="${pc}"></i></div>
+   <div class="ticks"><span>0</span><span>${T1}</span><span>${Math.round(v)} / ${T2}</span></div>
+   <p class="mut" style="margin-top:10px">${nxt?t("life_n").replace("{n}",Math.ceil(nxt-v)).replace("{t}",nxt):t("life_d")}</p>
+   <p class="mut" style="font-size:12px;margin-top:6px">${t("life_note")}</p>`}
 function progHTML(){
   const v=user&&user.pts&&user.pts.m===monthKey()?user.pts.v:0,pc=Math.min(100,v/CONFIG.GOAL_PTS*100);
   if(!user)return `<h3>${t("prog_h")}</h3><p class="mut" style="margin-top:8px">${t("prog_g")}</p>`;
@@ -413,7 +429,7 @@ function progHTML(){
    <div class="ticks"><span>0</span><span>${Math.round(v)} / ${CONFIG.GOAL_PTS} ${t("pts")}</span><span>${CONFIG.GOAL_PTS}</span></div>
    <p class="mut" style="margin-top:12px">${v>=CONFIG.GOAL_PTS?t("prog_d"):t("prog_n").replace("{n}",Math.ceil(CONFIG.GOAL_PTS-v)).replace("{b}",CONFIG.BONUS_DISC*100)}</p>`;
 }
-function renderProg(){$("#progBox").innerHTML=progHTML();$("#progBox2").innerHTML=progHTML();setTimeout(()=>$$(".bar>i").forEach(i=>i.style.width=i.dataset.w+"%"),150)}
+function renderProg(){$("#progBox").innerHTML=progHTML();$("#progBox2").innerHTML=progHTML()+lifeHTML();setTimeout(()=>$$(".bar>i").forEach(i=>i.style.width=i.dataset.w+"%"),150)}
 function renderAccount(){
   if(!user)return openAuth();
   $("#accName").textContent=t("wel")+", "+user.name;$("#accSub").textContent=user.email;
@@ -454,7 +470,7 @@ function addCart(id,ev){
 function totals(){let g=0,f=0,pts=0;Object.entries(cart).forEach(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id),pr=price(p);g+=pr.guest*q;f+=pr.final*q;pts+=p.pv*q});const ship=f>=CONFIG.FREE_SHIP||f===0?0:5000;return{g,f,pts,ship,total:f+ship}}
 function renderCart(){
   const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0);$("#cartN").textContent=n;$("#favN").textContent=favs.length;
-  $("#cartList").innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),pr=price(p);return `<div class="li"><div class="e">${p.e}</div><div class="m"><b>${p[lang][0]}</b><br><small>${fmt(pr.final)}</small></div><div class="q"><button onclick="qty('${id}',-1)">−</button><b>${cart[id]}</b><button onclick="qty('${id}',1)">+</button></div></div>`}).join(""):`<p class="mut" style="text-align:center;margin-top:60px">${t("empty")}</p>`;
+  $("#cartList").innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(x=>x.id===id),pr=price(p);return `<div class="li"><div class="e">${imgOf(p,"phc")}</div><div class="m"><b>${p[lang][0]}</b><br><small>${fmt(pr.final)}</small></div><div class="q"><button onclick="qty('${id}',-1)">−</button><b>${cart[id]}</b><button onclick="qty('${id}',1)">+</button></div></div>`}).join(""):`<p class="mut" style="text-align:center;margin-top:60px">${t("empty")}</p>`;
   const T_=totals();
   $("#cartFoot").innerHTML=ids.length?`<div class="tot"><span>${t("sub")}</span><span>${fmt(T_.g)}</span></div><div class="tot"><span>${t("disc")}</span><span>−${fmt(T_.g-T_.f)}</span></div><div class="tot"><span>${t("ship")}</span><span>${T_.ship?fmt(T_.ship):t("free")}</span></div><div class="bar" style="height:8px"><i style="width:${Math.min(100,T_.f/CONFIG.FREE_SHIP*100)}%"></i></div><div class="tot b"><span>${t("total")}</span><span>${fmt(T_.total)}</span></div><p class="mut" style="font-size:12px;margin-top:8px">${t("nr_note")}</p><button class="btn" style="width:100%;justify-content:center;margin-top:8px" onclick="checkout()">${t("checkout")}</button>`:"";
 }
@@ -508,7 +524,7 @@ async function payModal(o){
 }
 function confirmPaid(order){ // called when status becomes paid
   if(order.kind==="member"){user.member=true;}
-  else{const m=monthKey();if(!user.pts||user.pts.m!==m)user.pts={m,v:0};user.pts.v+=order.pts||0}
+  else{const m=monthKey();if(!user.pts||user.pts.m!==m)user.pts={m,v:0};user.pts.v+=order.pts||0;user.life=(Number(user.life)||0)+(order.pts||0)}
   LS.set("user",user);
 }
 /* ===== auth (demo local; swap for Firebase Auth later) ===== */
@@ -522,8 +538,13 @@ function openAuth(mode="reg"){
     const db=LS.get("users",{});
     if(reg){user={name:$("#an").value||email.split("@")[0],phone:$("#ap").value,email,member:false,pts:null};db[email]=user}
     else user=db[email]||{name:email.split("@")[0],email,member:false,pts:null};
-    LS.set("users",db);LS.set("user",user);closeAll();toast(t("wel")+", "+user.name);applyLang();go("account");
+    LS.set("users",db);LS.set("user",user);closeAll();toast(t("wel")+", "+user.name);applyLang();go("account");syncPoints();
   };
+}
+async function syncPoints(){ // owner lists points per phone in the Sheet; fetch them
+  if(!user||!user.phone||!CONFIG.API_URL)return;
+  const r=await api("points",{phone:user.phone});
+  if(r&&r.ok&&typeof r.points==="number"){user.life=r.points;LS.set("user",user);renderAll()}
 }
 $("#accBtn").onclick=()=>user?go("account"):openAuth("log");
 $("#logout").onclick=()=>{user=null;LS.set("user",null);applyLang();go("home")};
@@ -540,15 +561,15 @@ function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clea
 /* reveal on scroll */
 let io;function observe(){io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});$$(".rv:not(.in)").forEach(e=>io.observe(e))}
 /* count-up */
-function startCount(){const cp=$("#cntP");if(cp)cp.dataset.count=PRODUCTS.length;$$("[data-count]").forEach(el=>{const to=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
+function startCount(){const cp=$("#cntP");if(cp)cp.dataset.count=PRODUCTS.length;$$("[data-count]").forEach(el=>{const to=+el.dataset.count,s=el.dataset.suf||"",t0=performance.now(),id=el._c=(el._c||0)+1;(function f(n){if(el._c!==id)return;const k=Math.min(1,(n-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e)+s;if(k<1)requestAnimationFrame(f)})(t0)})}
 /* weekly countdown (to next Monday 00:00) */
 const prev={};
 function tick(){
   const n=new Date(),nx=new Date(n);nx.setDate(n.getDate()+((8-n.getDay())%7||7));nx.setHours(0,0,0,0);
   let s=Math.floor((nx-n)/1000);const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
   const L=lang==="mn"?{d:"өдөр",h:"цаг",m:"мин",s:"сек"}:{d:"days",h:"hrs",m:"min",s:"sec"};
-  const box=$("#cd");if(!box.children.length)box.innerHTML=Object.keys(v).map(k=>`<div><b id="c${k}"></b><small data-k="${k}"></small></div>`).join("");
-  Object.keys(v).forEach(k=>{const b=$("#c"+k),x=String(v[k]).padStart(2,"0");if(prev[k]!==x){b.innerHTML=`<span>${x}</span>`;prev[k]=x}$(`small[data-k=${k}]`).textContent=L[k]})
+  const box=$("#cd");if(!box.children.length)box.innerHTML=Object.keys(v).map(k=>`<div><b id="cd_${k}"></b><small data-k="${k}"></small></div>`).join("");
+  Object.keys(v).forEach(k=>{const b=$("#cd_"+k),x=String(v[k]).padStart(2,"0");if(prev[k]!==x){b.innerHTML=`<span>${x}</span>`;prev[k]=x}$(`small[data-k=${k}]`).textContent=L[k]})
 }
 setInterval(tick,1000);
 /* ===== terms gate (clickwrap) — acceptance is recorded with the version + time ===== */
@@ -561,7 +582,7 @@ function gate(){
   $("#gno").onclick=()=>{$("#gMain").style.display="none";$("#gBye").style.display="block"};
   $("#gback").onclick=()=>{$("#gBye").style.display="none";$("#gMain").style.display="block"};
 }
-applyLang();tick();show();gate();
+applyLang();tick();show();gate();syncPoints();
 </script>
 </body>
 </html>
