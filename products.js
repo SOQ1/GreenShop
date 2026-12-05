@@ -397,6 +397,24 @@ window.PRODUCTS=[
   ]
  },
  {
+  "id": "236K",
+  "e": "💊",
+  "cat": "vit",
+  "retail": 180077,
+  "cost": 140332,
+  "pv": 29.5,
+  "sales": 42,
+  "badge": "",
+  "mn": [
+   "Фито Комплит",
+   "SKU 236K · 29.5 оноо"
+  ],
+  "en": [
+   "Phyto Complete",
+   "SKU 236K · 29.5 pts"
+  ]
+ },
+ {
   "id": "179K",
   "e": "🍵",
   "cat": "tea",
@@ -718,6 +736,24 @@ window.PRODUCTS=[
   "en": [
    "Night Mode Calendula & Peach",
    "SKU 282K · 37.45 pts"
+  ]
+ },
+ {
+  "id": "0765",
+  "e": "🧴",
+  "cat": "skin",
+  "retail": 83041,
+  "cost": 64167.75,
+  "pv": 16.75,
+  "sales": 25,
+  "badge": "",
+  "mn": [
+   "Цэвэрлэгч гель – алоэ",
+   "SKU 0765 · 16.75 оноо"
+  ],
+  "en": [
+   "Цэвэрлэгч гель – алоэ",
+   "SKU 0765 · 16.75 pts"
   ]
  },
  {
