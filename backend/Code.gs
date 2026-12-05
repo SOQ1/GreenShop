@@ -9,8 +9,16 @@
  *  5. Add an installable trigger: onEdit -> onStatusEdit (for the Status dropdown).
  *  6. In the Status column add a dropdown: PENDING, CLAIMED, PAID, ORDERED, DELIVERED, CANCELLED.
  * Later (QPay merchant API): put QPAY_USER / QPAY_PASS in Script properties, create invoices in
- * action "order", and point QPay's callback URL at this web app (?qpay=1&code=...).
+ * action "order", and verify payments server-side with QPay's payment/check API before marking PAID.
  */
+// Points per unit for each SKU (generated from products.js). Points are computed HERE, never trusted from the browser.
+const PV = {"1636":20.15,"1800":13.55,"1819":13.55,"2273":9.5,"2793":23.95,"2864":22.95,"4462":23.95,"4465":23.95,"4466":23.95,"4467":23.95,"4468":23.95,"4470":23.95,"4472":14,"4473":14,"149K":7.55,"150K":7.55,"528K":20,"0260":7.7,"0242":17.95,"110K":38.91,"141K":11.75,"142K":11.75,"172K":31.45,"395K":23.95,"403K":43,"236K":29.5,"179K":34.95,"180K":19.95,"182K":19.95,"178K":19.95,"530K":19.95,"0111":15.75,"0102":14.75,"0043":19.4,"0006":24.95,"0050":30.95,"0020":10.25,"076K":37.1,"0036":75,"0757":24.95,"282K":37.45,"0765":16.75,"0767":12.7,"0770":26.35,"0773":14.2,"0830":32.65,"0828":32.65,"0827":32.65,"0829":43.35};
+function calcPts(o) {
+  if (o.kind !== "shop" || !o.cart) return 0;
+  let n = 0;
+  Object.keys(o.cart).forEach(id => { const q = Math.min(Math.max(parseInt(o.cart[id]) || 0, 0), 99); n += (PV[id] || 0) * q; });
+  return Math.round(n * 100) / 100;
+}
 const SH = () => SpreadsheetApp.getActive();
 const ORD = () => SH().getSheetByName("Orders");
 
@@ -37,10 +45,8 @@ function doPost(e) {
 
 // QPay payment callback (GET) — verify with QPay payment/check API before trusting in production
 function doGet(e) {
-  if (e.parameter.qpay && e.parameter.code) {
-    setStatus(e.parameter.code, "PAID");
-    return out({ ok: true });
-  }
+  // NOTE: no unauthenticated "mark PAID" endpoint. When the QPay merchant API is added, verify
+  // the payment with QPay's payment/check API server-side before calling setStatus(code, "PAID").
   return out({ ok: true, service: "greenshop" });
 }
 
@@ -62,7 +68,7 @@ function createOrder(o) {
   }
   // col 12 = terms version + acceptance time (evidence the customer accepted the Terms)
   ORD().appendRow([code, new Date(), o.email, o.name, o.phone, o.kind, o.items, o.total, "PENDING", "", "",
-    o.terms ? o.terms.v + " @ " + o.terms.at : "NOT RECORDED", Number(o.pts) || 0, ""]);
+    o.terms ? o.terms.v + " @ " + o.terms.at : "NOT RECORDED", calcPts(o), ""]);
   return { ok: true, code };
 }
 
@@ -73,6 +79,8 @@ function rowOf(code) {
 function setCell(code, col, val, status) {
   const r = rowOf(code);
   if (r < 0) return { ok: false };
+  const cur = ORD().getRange(r, 9).getValue();
+  if (cur === "PAID" || cur === "DELIVERED" || cur === "ORDERED") return { ok: true };  // never downgrade
   ORD().getRange(r, col).setValue(val);
   if (status) ORD().getRange(r, 9).setValue(status);
   return { ok: true };
