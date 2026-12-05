@@ -13,6 +13,14 @@
  */
 // Points per unit for each SKU (generated from products.js). Points are computed HERE, never trusted from the browser.
 const PV = {"1636":20.15,"1800":13.55,"1819":13.55,"2273":9.5,"2793":23.95,"2864":22.95,"4462":23.95,"4465":23.95,"4466":23.95,"4467":23.95,"4468":23.95,"4470":23.95,"4472":14,"4473":14,"149K":7.55,"150K":7.55,"528K":20,"0260":7.7,"0242":17.95,"110K":38.91,"141K":11.75,"142K":11.75,"172K":31.45,"395K":23.95,"403K":43,"236K":29.5,"179K":34.95,"180K":19.95,"182K":19.95,"178K":19.95,"530K":19.95,"0111":15.75,"0102":14.75,"0043":19.4,"0006":24.95,"0050":30.95,"0020":10.25,"076K":37.1,"0036":75,"0757":24.95,"282K":37.45,"0765":16.75,"0767":12.7,"0770":26.35,"0773":14.2,"0830":32.65,"0828":32.65,"0827":32.65,"0829":43.35};
+// Lowest price any customer can legitimately pay per unit (cost +5%). An order below this is flagged REVIEW.
+const FLOOR = {"1636":96800,"1800":59500,"1819":59500,"2273":50000,"2793":115200,"2864":107700,"4462":115200,"4465":115200,"4466":115200,"4467":115200,"4468":115200,"4470":115200,"4472":66000,"4473":66000,"149K":73200,"150K":73200,"528K":99600,"0260":74600,"0242":98200,"110K":196100,"141K":70000,"142K":70000,"172K":131600,"395K":115200,"403K":200100,"236K":147400,"179K":155800,"180K":83500,"182K":83500,"178K":83500,"530K":83500,"0111":77800,"0102":61000,"0043":76700,"0006":104400,"0050":135900,"0020":45200,"076K":158800,"0036":259000,"0757":104400,"282K":154400,"0765":67400,"0767":51100,"0770":106000,"0773":57200,"0830":131400,"0828":131400,"0827":131400,"0829":174500};
+function floorTotal(o) {
+  if (o.kind !== "shop" || !o.cart) return 0;
+  let n = 0;
+  Object.keys(o.cart).forEach(id => { const q = Math.min(Math.max(parseInt(o.cart[id]) || 0, 0), 99); n += (FLOOR[id] || 0) * q; });
+  return n;
+}
 function calcPts(o) {
   if (o.kind !== "shop" || !o.cart) return 0;
   let n = 0;
@@ -67,7 +75,7 @@ function createOrder(o) {
     code = "GS-" + s + A[k % 32];
   }
   // col 12 = terms version + acceptance time (evidence the customer accepted the Terms)
-  ORD().appendRow([code, new Date(), o.email, o.name, o.phone, o.kind, o.items, o.total, "PENDING", "", "",
+  ORD().appendRow([code, new Date(), o.email, o.name, o.phone, o.kind, o.items, o.total, (o.kind === "shop" && Number(o.total) < floorTotal(o) * 0.98) ? "REVIEW" : "PENDING", "", "",
     o.terms ? o.terms.v + " @ " + o.terms.at : "NOT RECORDED", calcPts(o), ""]);
   return { ok: true, code };
 }
