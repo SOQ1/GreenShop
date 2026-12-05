@@ -62,7 +62,7 @@ function createOrder(o) {
   }
   // col 12 = terms version + acceptance time (evidence the customer accepted the Terms)
   ORD().appendRow([code, new Date(), o.email, o.name, o.phone, o.kind, o.items, o.total, "PENDING", "", "",
-    o.terms ? o.terms.v + " @ " + o.terms.at : "NOT RECORDED"]);
+    o.terms ? o.terms.v + " @ " + o.terms.at : "NOT RECORDED", Number(o.pts) || 0, ""]);
   return { ok: true, code };
 }
 
@@ -82,6 +82,7 @@ function setStatus(code, status) {
   if (r < 0) return;
   ORD().getRange(r, 9).setValue(status);
   if (status === "PAID") ORD().getRange(r, 11).setValue(new Date());
+  if (status === "PAID") awardPoints(r);
   notify(r, status);
 }
 
@@ -90,7 +91,18 @@ function onStatusEdit(e) {
   const s = e.range.getSheet();
   if (s.getName() !== "Orders" || e.range.getColumn() !== 9 || e.range.getRow() < 2) return;
   if (e.value === "PAID") s.getRange(e.range.getRow(), 11).setValue(new Date());
+  if (e.value === "PAID") awardPoints(e.range.getRow());
   notify(e.range.getRow(), e.value);
+}
+
+// Orders cols: 5 Phone, 6 Kind, 13 Points (set when the order is created), 14 Awarded flag.
+// When an order turns PAID the points are appended to the Points tab once (membership payments give 0).
+function awardPoints(row) {
+  const o = ORD(), v = o.getRange(row, 1, 1, 14).getValues()[0];
+  const [code, , , , phone, kind] = v, pts = Number(v[12]) || 0;
+  if (v[13] || !pts || kind === "member" || !phone) return;
+  SH().getSheetByName("Points").appendRow([phone, pts, "auto " + code]);
+  o.getRange(row, 14).setValue("YES");
 }
 
 function notify(row, status) {
