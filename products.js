@@ -14,7 +14,7 @@ window.PRODUCTS=[
    "SKU 149K · 7.55 оноо"
   ],
   "en": [
-   "H24 Achieve уургийн батончик Chocolateны үйрмэгтэй жигнэмэгийн flavour box of 6 батончик",
+   "H24 Achieve Protein Bar, Chocolate Chip Cookie flavour, box of 6",
    "SKU 149K · 7.55 pts"
   ]
  },
@@ -32,7 +32,7 @@ window.PRODUCTS=[
    "SKU 150K · 7.55 оноо"
   ],
   "en": [
-   "H24 Achieve уургийн батончик Хар шоколадны flavour box of 6 батончик",
+   "H24 Achieve Protein Bar, Dark Chocolate flavour, box of 6",
    "SKU 150K · 7.55 pts"
   ]
  },
@@ -50,7 +50,7 @@ window.PRODUCTS=[
    "SKU 528K · 20 оноо"
   ],
   "en": [
-   "Уургийн бэлдэц 480 г",
+   "Protein Blend 480 g",
    "SKU 528K · 20 pts"
   ]
  },
@@ -68,7 +68,7 @@ window.PRODUCTS=[
    "SKU 4473 · 14 оноо"
   ],
   "en": [
-   "Formula 1 Express Цангис болон цагаан шоколад 392 г (7 батончик х 56 г)",
+   "Formula 1 Express Bar, Cranberry & White Chocolate, 392 g (7 x 56 g)",
    "SKU 4473 · 14 pts"
   ]
  },
@@ -122,7 +122,7 @@ window.PRODUCTS=[
    "SKU 0242 · 17.95 оноо"
   ],
   "en": [
-   "Formula 3 Personalized Protein Powder 240 г",
+   "Formula 3 Personalized Protein Powder 240 g",
    "SKU 0242 · 17.95 pts"
   ]
  },
@@ -140,7 +140,7 @@ window.PRODUCTS=[
    "SKU 2864 · 22.95 оноо"
   ],
   "en": [
-   "Oat-Apple Drink Apple 213 г",
+   "Oat-Apple Drink Apple 213 g",
    "SKU 2864 · 22.95 pts"
   ]
  },
@@ -158,7 +158,7 @@ window.PRODUCTS=[
    "SKU 2793 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Sweet Guava 550 г",
+   "Formula 1 Protein Shake Sweet Guava 550 g",
    "SKU 2793 · 23.95 pts"
   ]
  },
@@ -176,7 +176,7 @@ window.PRODUCTS=[
    "SKU 4467 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Cookies & Cream 550 г",
+   "Formula 1 Protein Shake Cookies & Cream 550 g",
    "SKU 4467 · 23.95 pts"
   ]
  },
@@ -194,7 +194,7 @@ window.PRODUCTS=[
    "SKU 4466 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Vanilla 550 г",
+   "Formula 1 Protein Shake Vanilla 550 g",
    "SKU 4466 · 23.95 pts"
   ]
  },
@@ -212,7 +212,7 @@ window.PRODUCTS=[
    "SKU 4470 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Strawberry 550 г",
+   "Formula 1 Protein Shake Strawberry 550 g",
    "SKU 4470 · 23.95 pts"
   ]
  },
@@ -230,7 +230,7 @@ window.PRODUCTS=[
    "SKU 4462 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Banana 550 г",
+   "Formula 1 Protein Shake Banana 550 g",
    "SKU 4462 · 23.95 pts"
   ]
  },
@@ -248,7 +248,7 @@ window.PRODUCTS=[
    "SKU 4465 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 уургийн коктейль Café Latte 550 г",
+   "Formula 1 Protein Shake Café Latte 550 g",
    "SKU 4465 · 23.95 pts"
   ]
  },
@@ -266,7 +266,7 @@ window.PRODUCTS=[
    "SKU 4468 · 23.95 оноо"
   ],
   "en": [
-   "Formula 1 Protein Shake Chocolate 550 г",
+   "Formula 1 Protein Shake Chocolate 550 g",
    "SKU 4468 · 23.95 pts"
   ]
  },
@@ -302,7 +302,7 @@ window.PRODUCTS=[
    "SKU 4472 · 14 оноо"
   ],
   "en": [
-   "Formula 1 Express Батончик Chocolate 1 boxт 7 ширхэг батончик",
+   "Formula 1 Express Bar, Chocolate, box of 7",
    "SKU 4472 · 14 pts"
   ]
  },
@@ -392,7 +392,7 @@ window.PRODUCTS=[
    "SKU 403K · 43 оноо"
   ],
   "en": [
-   "H24 Хүч сэлбэгч уургийн коктейль",
+   "H24 Rebuild Strength Protein Shake",
    "SKU 403K · 43 pts"
   ]
  },
@@ -428,7 +428,7 @@ window.PRODUCTS=[
    "SKU 179K · 34.95 оноо"
   ],
   "en": [
-   "Herbal Tea Concentrate Classic 100 г",
+   "Herbal Tea Concentrate Classic 100 g",
    "SKU 179K · 34.95 pts"
   ]
  },
@@ -446,7 +446,7 @@ window.PRODUCTS=[
    "SKU 180K · 19.95 оноо"
   ],
   "en": [
-   "Herbal Tea Concentrate Lemon 50 г",
+   "Herbal Tea Concentrate Lemon 50 g",
    "SKU 180K · 19.95 pts"
   ]
  },
@@ -464,7 +464,7 @@ window.PRODUCTS=[
    "SKU 182K · 19.95 оноо"
   ],
   "en": [
-   "Herbal Tea Concentrate Raspberry 50 г",
+   "Herbal Tea Concentrate Raspberry 50 g",
    "SKU 182K · 19.95 pts"
   ]
  },
@@ -482,7 +482,7 @@ window.PRODUCTS=[
    "SKU 178K · 19.95 оноо"
   ],
   "en": [
-   "Herbal Tea Concentrate Classic 50 г",
+   "Herbal Tea Concentrate Classic 50 g",
    "SKU 178K · 19.95 pts"
   ]
  },
@@ -500,7 +500,7 @@ window.PRODUCTS=[
    "SKU 530K · 19.95 оноо"
   ],
   "en": [
-   "Herbal Tea Concentrate Mango & Dragon Fruit 51 г",
+   "Herbal Tea Concentrate Mango & Dragon Fruit 51 g",
    "SKU 530K · 19.95 pts"
   ]
  },
@@ -536,7 +536,7 @@ window.PRODUCTS=[
    "SKU 0102 · 14.75 оноо"
   ],
   "en": [
-   "N-R-G цай",
+   "N-R-G Tea",
    "SKU 0102 · 14.75 pts"
   ]
  },
@@ -554,7 +554,7 @@ window.PRODUCTS=[
    "SKU 1819 · 13.55 оноо"
   ],
   "en": [
-   "Formula 2 – Multivitamin (women) 60 шахмал",
+   "Formula 2 – Multivitamin (women) 60 tablets",
    "SKU 1819 · 13.55 pts"
   ]
  },
@@ -590,7 +590,7 @@ window.PRODUCTS=[
    "SKU 0006 · 24.95 оноо"
   ],
   "en": [
-   "Herbal Aloe Concentrate Classic 473 мл",
+   "Herbal Aloe Concentrate Classic 473 ml",
    "SKU 0006 · 24.95 pts"
   ]
  },
@@ -680,7 +680,7 @@ window.PRODUCTS=[
    "SKU 1800 · 13.55 оноо"
   ],
   "en": [
-   "Formula 2 – Multivitamin (men) 60 шахмал",
+   "Formula 2 – Multivitamin (men) 60 tablets",
    "SKU 1800 · 13.55 pts"
   ]
  },
@@ -752,7 +752,7 @@ window.PRODUCTS=[
    "SKU 0765 · 16.75 оноо"
   ],
   "en": [
-   "Цэвэрлэгч гель – алоэ",
+   "Aloe Cleansing Gel",
    "SKU 0765 · 16.75 pts"
   ]
  },
@@ -770,7 +770,7 @@ window.PRODUCTS=[
    "SKU 0767 · 12.7 оноо"
   ],
   "en": [
-   "Herbal Lotion 50 мл",
+   "Herbal Lotion 50 ml",
    "SKU 0767 · 12.7 pts"
   ]
  },
@@ -824,7 +824,7 @@ window.PRODUCTS=[
    "SKU 0830 · 32.65 оноо"
   ],
   "en": [
-   "Daily Moisturiser 50 мл",
+   "Daily Moisturiser 50 ml",
    "SKU 0830 · 32.65 pts"
   ]
  },
@@ -842,7 +842,7 @@ window.PRODUCTS=[
    "SKU 0828 · 32.65 оноо"
   ],
   "en": [
-   "SPF30 Sun Protection Cream 50 мл",
+   "SPF30 Sun Protection Cream 50 ml",
    "SKU 0828 · 32.65 pts"
   ]
  },
@@ -860,7 +860,7 @@ window.PRODUCTS=[
    "SKU 0827 · 32.65 оноо"
   ],
   "en": [
-   "Night Renewal Cream 50 мл",
+   "Night Renewal Cream 50 ml",
    "SKU 0827 · 32.65 pts"
   ]
  },
@@ -878,7 +878,7 @@ window.PRODUCTS=[
    "SKU 0829 · 43.35 оноо"
   ],
   "en": [
-   "Anti-Ageing Serum 50 мл",
+   "Anti-Ageing Serum 50 ml",
    "SKU 0829 · 43.35 pts"
   ]
  }
