@@ -46,3 +46,12 @@ IMPORTANT: right now member status and points live in the browser (demo). Anyone
 ## E. Visual style (for ComfyUI backgrounds)
 "Trust + health": soft botanical, warm cream background (#fbfcf8), fresh green (#2f7d32) + lime accent, natural morning light, shallow depth of field, clean flat-lay of leaves, citrus, oats, water; no people, no before/after, no product packaging, no medical imagery, generous empty space for text.
 Prompt seed: `minimal botanical backdrop, soft morning window light, cream paper texture, fresh green leaves and citrus slices, airy negative space, shallow depth of field, clean commercial photography, no text`.
+
+## F. Accounts, member status and points live in the Sheet (server-side)
+- New tab **Users** is created automatically on the first registration (Email, Name, Phone, Salt, Hash, Member, MemberSince, Token, TokenExp, CreatedAt, Terms). Passwords are stored only as salted hashes — never share or edit the Salt/Hash/Token columns.
+- **Member** (col F) turns to `YES` automatically when a membership order is set to PAID. You can also type `YES` / clear it by hand to grant or remove membership.
+- **Orders** gets a 15th column **Note** (header `Note`). A row with Status `REVIEW` means the total was lower than the lowest legitimate price: check it before marking PAID. Add `REVIEW` to the Status dropdown.
+- **Points**: PAID shop orders add an `auto GS-…` row (phone + points). Add manual points as before. Lifetime points drive the 1,000 / 2,500 tiers; this month's PAID points drive the monthly +5%.
+- The site refreshes the customer's status every minute and when they open the account page, so a PAID order shows up for them without logging in again.
+- After changing prices or points in `products.js`, run `node build_backend.js` and paste the new `backend/Code.gs` again (the script keeps its own copy of the price/points table).
+- Known limits: one phone number per account (first to register keeps it); membership has no expiry date yet; customers can't reset a forgotten password themselves (reset by deleting their row in Users so they can register again).
