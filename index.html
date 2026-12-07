@@ -449,7 +449,7 @@ function renderProduct(id){
    <div class="pr"><b style="font-size:32px">${fmt(pr.final)}</b>${pr.final<pr.guest?`<s>${fmt(pr.guest)}</s>`:""}</div>
    <div class="row" style="max-width:380px;margin-top:18px"><button class="btn" onclick="addCart('${p.id}',event)">${t("add")}</button><button class="btn ghost" onclick="fav('${p.id}')">♥</button></div></div></div>`;
 }
-function detailHTML(p){const d=DETAILS[p.id];const pts=`<li>${p.pv} ${t("pts")} · SKU ${p.id}</li>`;
+function detailHTML(p){const d0=DETAILS[p.id],d=d0&&lang!=="mn"&&d0.en?{...d0,...d0.en}:d0;const pts=`<li>${p.pv} ${t("pts")} · SKU ${p.id}</li>`;
   if(!d)return `<ul>${pts}<li>${lang==="mn"?"Дэлгэрэнгүй мэдээлэл удахгүй нэмэгдэнэ":"More details coming soon"}</li></ul>`;
   const L=lang==="mn";let s="";
   if(d.summary)s+=`<p class="mut" style="margin:6px 0">${d.summary}</p>`;

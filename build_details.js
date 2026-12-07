@@ -8,5 +8,8 @@ for(const b of src)for(const [k,v] of Object.entries(b)){
   for(const f of ["summary","usage","nutrition"])if(!o[f]&&v[f])o[f]=v[f];
   for(const x of v.benefits||[])if(!o.benefits.includes(x)&&o.benefits.length<4)o.benefits.push(x);
 }
+// products the books do not cover: plain label-based text from data/extra.json (see data/make_extra.js)
+const extra=JSON.parse(fs.readFileSync("data/extra.json","utf8"));
+for(const [k,v] of Object.entries(extra))if(!out[k])out[k]={summary:v.mn.summary,usage:v.mn.usage,benefits:v.mn.benefits,nutrition:"",en:v.en};
 fs.writeFileSync("details.js","window.DETAILS="+JSON.stringify(out,null,1)+";\n");
 console.log(Object.keys(out).length,"products with details");

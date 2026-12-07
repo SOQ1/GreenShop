@@ -76,6 +76,25 @@ window.DETAILS={
   ],
   "nutrition": "Савны шошго: 25 төрлийн амин дэм, эрдэс бодис; 1 порцод 9 г уураг, ~5 г хүнсний эслэг."
  },
+ "4465": {
+  "summary": "Формула 1 уургийн коктейль, кафе латте амттай. 550 г.",
+  "usage": "Нунтгийг шингэнтэй хольж коктейль болгон уудаг. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Кафе латте амт",
+   "550 г савлагаа",
+   "Формула 1 цуврал"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Formula 1 shake mix, café latte flavour. 550 g.",
+   "usage": "Mix the powder with a liquid to make a shake. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Café latte flavour",
+    "550 g pack",
+    "Formula 1 range"
+   ]
+  }
+ },
  "4466": {
   "summary": "Формула 1 цувралын ваниль амт; уураг, амин дэм, эрдэс агуулсан 2 минутад бэлдэх хоол.",
   "usage": "Хуудсанд энэ амт тусдаа тайлбарлаагүй; цувралын ерөнхий мэдээллээр өглөөний хоолны оронд 2 минутад бэлддэг.",
@@ -86,6 +105,25 @@ window.DETAILS={
    "Глютен, лактоз агуулаагүй"
   ],
   "nutrition": "1 порцод 9 г уураг, ~5 г хүнсний эслэг (ерөнхий Формула 1 мэдээлэл)."
+ },
+ "4467": {
+  "summary": "Формула 1 уургийн коктейль, кремтэй жигнэмэгийн амттай. 550 г.",
+  "usage": "Нунтгийг шингэнтэй хольж коктейль болгон уудаг. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Кремтэй жигнэмэгийн амт",
+   "550 г савлагаа",
+   "Формула 1 цуврал"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Formula 1 shake mix, cookies & cream flavour. 550 g.",
+   "usage": "Mix the powder with a liquid to make a shake. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Cookies & cream flavour",
+    "550 g pack",
+    "Formula 1 range"
+   ]
+  }
  },
  "4468": {
   "summary": "Формула 1 цувралын шоколад амт; уураг, амин дэм, эрдэс агуулсан 2 минутад бэлдэх хоол.",
@@ -119,6 +157,25 @@ window.DETAILS={
    "Тэнцвэржсэн орц"
   ],
   "nutrition": "1 батончик: 207 ккал, 13,4 гр уураг, 8,1 гр хүнсний эслэг"
+ },
+ "4473": {
+  "summary": "Формула 1 Экспресс батончик, цангис болон цагаан шоколадны амттай. Нийт 392 г (7 батончик × 56 г).",
+  "usage": "Хурдан хоол эсвэл зууш болгон идэж болно. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Цангис ба цагаан шоколадны амт",
+   "7 ширхэг тусдаа савласан батончик (56 г бүр)",
+   "Гадуур явахад тохиромжтой"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Formula 1 Express bar, cranberry and white chocolate flavour. 392 g total (7 bars × 56 g).",
+   "usage": "Eat as a quick meal or snack. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Cranberry and white chocolate flavour",
+    "7 individually wrapped bars (56 g each)",
+    "Easy to take on the go"
+   ]
+  }
  },
  "0036": {
   "summary": "Зурх судасны ажиллагааг дэмжихэд зориулсан амин хүчлийн иновац комплекс; Нобелийн шагналт Луи Игнарротой хамтран бүтээсэн. Цэвэр жин 300 г.",
@@ -338,5 +395,266 @@ window.DETAILS={
    "Башир модны цэцэг, батрашийн тос агуулсан"
   ],
   "nutrition": "1 капсулд: ЭПХ 378 мг, ДГХ 216 мг, Омега-3 тосны хүчил; D амин дэм, Е амин дэм агуулсан"
+ },
+ "149K": {
+  "summary": "H24 Achieve уургийн батончик, шоколадны үйрмэгтэй жигнэмэгийн амттай. Нэг хайрцагт 6 батончик.",
+  "usage": "Зууш болгон савнаас нь гаргаад шууд идэж болно. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Шоколадны үйрмэгтэй жигнэмэгийн амт",
+   "Нэг хайрцагт 6 батончик",
+   "Тусдаа савласан, авч явахад хялбар"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "H24 Achieve protein bar, chocolate chip cookie flavour. 6 bars per box.",
+   "usage": "Eat as a snack straight from the wrapper. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Chocolate chip cookie flavour",
+    "6 bars per box",
+    "Individually wrapped, easy to carry"
+   ]
+  }
+ },
+ "150K": {
+  "summary": "H24 Achieve уургийн батончик, хар шоколадны амттай. Нэг хайрцагт 6 батончик.",
+  "usage": "Зууш болгон савнаас нь гаргаад шууд идэж болно. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Хар шоколадны амт",
+   "Нэг хайрцагт 6 батончик",
+   "Тусдаа савласан, авч явахад хялбар"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "H24 Achieve protein bar, dark chocolate flavour. 6 bars per box.",
+   "usage": "Eat as a snack straight from the wrapper. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Dark chocolate flavour",
+    "6 bars per box",
+    "Individually wrapped, easy to carry"
+   ]
+  }
+ },
+ "0260": {
+  "summary": "Уургийн батончик, цитрус нимбэгний амттай.",
+  "usage": "Зууш болгон савнаас нь гаргаад шууд идэж болно. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Цитрус нимбэгний амт",
+   "Тусдаа савласан, авч явахад хялбар"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Protein bar, citrus lemon flavour.",
+   "usage": "Eat as a snack straight from the wrapper. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Citrus lemon flavour",
+    "Individually wrapped, easy to carry"
+   ]
+  }
+ },
+ "528K": {
+  "summary": "Уургийн бэлдэц, 480 г. Ундаа, коктейльдоо нэмж хэрэглэдэг нунтаг.",
+  "usage": "Хэрэглэх тун, хольж найруулах аргыг шошгон дээрээс үзнэ үү. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Нунтаг хэлбэртэй, 480 г савлагаа",
+   "Ундаа, коктейльтой хольж хэрэглэнэ"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Protein blend, 480 g. A powder to mix into drinks and shakes.",
+   "usage": "See the label for serving size and mixing. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Powder format, 480 g pack",
+    "Mixed into drinks or shakes"
+   ]
+  }
+ },
+ "172K": {
+  "summary": "Ургамлын гаралтай (веган) уургийн нунтаг, ваниль амттай.",
+  "usage": "Нунтгийг шингэнтэй хольж уудаг. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Веган, ваниль амт",
+   "Нунтаг хэлбэртэй"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Plant-based (vegan) protein powder, vanilla flavour.",
+   "usage": "Mix the powder with a liquid and drink. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Vegan, vanilla flavour",
+    "Powder format"
+   ]
+  }
+ },
+ "395K": {
+  "summary": "Формула 1 цувралын тахианы амттай зутан шөл.",
+  "usage": "Бэлтгэх аргыг шошгон дээрээс үзнэ үү. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Тахианы амттай, давслаг хувилбар",
+   "Формула 1 цуврал"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Formula 1 range, chicken-flavoured soup.",
+   "usage": "See the label for preparation. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Savoury chicken flavour",
+    "Formula 1 range"
+   ]
+  }
+ },
+ "141K": {
+  "summary": "Уургийн чипс, нэг хайрцагт 10 уут (хувилбар A).",
+  "usage": "Зууш болгон уутнаас нь шууд идэнэ. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална. Амт, савлагааны талаар лавлах бол 72302163 дугаарт залгана уу.",
+  "benefits": [
+   "Нэг хайрцагт 10 уут",
+   "Уут бүр тусдаа савласан",
+   "Гэр, ажил, замдаа зуушлахад тохиромжтой"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Protein chips, box of 10 bags (variant A).",
+   "usage": "Eat straight from the bag. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children. Questions about flavour or pack? Call 72302163.",
+   "benefits": [
+    "10 bags per box",
+    "Individually bagged",
+    "Handy snack at home, work or on the road"
+   ]
+  }
+ },
+ "142K": {
+  "summary": "Уургийн чипс, нэг хайрцагт 10 уут (хувилбар B).",
+  "usage": "Зууш болгон уутнаас нь шууд идэнэ. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална. Амт, савлагааны талаар лавлах бол 72302163 дугаарт залгана уу.",
+  "benefits": [
+   "Нэг хайрцагт 10 уут",
+   "Уут бүр тусдаа савласан",
+   "Гэр, ажил, замдаа зуушлахад тохиромжтой"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Protein chips, box of 10 bags (variant B).",
+   "usage": "Eat straight from the bag. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children. Questions about flavour or pack? Call 72302163.",
+   "benefits": [
+    "10 bags per box",
+    "Individually bagged",
+    "Handy snack at home, work or on the road"
+   ]
+  }
+ },
+ "110K": {
+  "summary": "Грин Макс Селект — Herbalife-ийн хүнсний нэмэлт.",
+  "usage": "Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Тун, найрлагыг савны шошгон дээрээс шалгана уу"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Green Max Select — an Herbalife dietary supplement.",
+   "usage": "Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Check serving and ingredients on the pack label"
+   ]
+  }
+ },
+ "236K": {
+  "summary": "Фито Комплит — Herbalife-ийн хүнсний нэмэлт.",
+  "usage": "Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Тун, найрлагыг савны шошгон дээрээс шалгана уу"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Phyto Complete — an Herbalife dietary supplement.",
+   "usage": "Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Check serving and ingredients on the pack label"
+   ]
+  }
+ },
+ "076K": {
+  "summary": "Коллагенийн комплекс, гүзээлзгэнийн амттай.",
+  "usage": "Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Гүзээлзгэнийн амт",
+   "Тун, найрлагыг савны шошгон дээрээс шалгана уу"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Collagen complex, strawberry flavour.",
+   "usage": "Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Strawberry flavour",
+    "Check serving and ingredients on the pack label"
+   ]
+  }
+ },
+ "282K": {
+  "summary": "Найт Моуд — алтан цэцэг ба тоорын амттай нэмэлт. Нэрнээс нь харахад оройн хэрэглээнд зориулагдсан.",
+  "usage": "Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Алтан цэцэг ба тоорын амт",
+   "Хэрэглэх цаг, тунг савны шошгон дээрээс шалгана уу"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Night Mode — calendula and peach flavour supplement, named for evening use.",
+   "usage": "Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Calendula and peach flavour",
+    "Check timing and serving on the pack label"
+   ]
+  }
+ },
+ "530K": {
+  "summary": "Цайны хандтай ургамлын найруулдаг ундаа, манго болон луу жимсний амттай. 51 г.",
+  "usage": "Нунтгийг усанд хольж ундаа болгоно. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Манго, луу жимсний амт",
+   "51 г савлагаа",
+   "Усанд найруулж уудаг"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Herbal drink mix with tea extract, mango and dragon fruit flavour. 51 g.",
+   "usage": "Mix with water to make a drink. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Mango & dragon fruit flavour",
+    "51 g pack",
+    "Mixed with water"
+   ]
+  }
+ },
+ "0757": {
+  "summary": "Манго болон алоэ ургамлын өтгөрүүлсэн ундаа (концентрат).",
+  "usage": "Өтгөрүүлсэн тул усаар шингэлж уудаг. Харьцааг шошгон дээрээс үзнэ үү. Найруулах арга, тун, хэрэглэх давтамж, найрлага, харшил үүсгэгч бодисын мэдээллийг савны шошгон дээрээс заавал уншиж хэрэглэнэ үү. Жирэмсэн, хөхүүл эх, байнга эм хэрэглэдэг эсвэл харшилтай бол эмчтэйгээ зөвлөлдөнө үү. Сэрүүн, хуурай газар, хүүхдийн гараас хол хадгална.",
+  "benefits": [
+   "Манго, алоэгийн амт",
+   "Концентрат тул шингэлж хэрэглэнэ"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Mango and aloe herbal drink concentrate.",
+   "usage": "It is a concentrate, so dilute it with water. See the label for the ratio. Read the label on the pack for preparation, serving size, how often to use, ingredients and allergens. If you are pregnant, breastfeeding, taking medication or have allergies, ask your doctor first. Store in a cool, dry place away from children.",
+   "benefits": [
+    "Mango & aloe flavour",
+    "Concentrate, diluted before drinking"
+   ]
+  }
+ },
+ "0765": {
+  "summary": "Алоэтой цэвэрлэгч гель. Арьс цэвэрлэхэд зориулагдсан.",
+  "usage": "Хэрэглэх аргыг шошгон дээрээс үзнэ үү. Нүдэнд орвол усаар сайн зайлна. Харшил, цочрол үүсвэл хэрэглэхээ зогсооно. Хүүхдийн гараас хол байлгана.",
+  "benefits": [
+   "Алоэтой цэвэрлэгч гель",
+   "Арьс цэвэрлэхэд зориулагдсан"
+  ],
+  "nutrition": "",
+  "en": {
+   "summary": "Aloe cleansing gel. Made for cleansing skin.",
+   "usage": "See the label for directions. Rinse well if it gets in your eyes. Stop using it if irritation or an allergic reaction occurs. Keep away from children.",
+   "benefits": [
+    "Cleansing gel with aloe",
+    "Made for cleansing skin"
+   ]
+  }
  }
 };
