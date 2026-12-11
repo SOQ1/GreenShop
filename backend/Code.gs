@@ -44,8 +44,13 @@ function doPost(e) {
       case "register": return out(register(d));
       case "login": return out(login(d));
       case "me": { const u = authed(d); return out(u ? { ok: true, user: profile(u) } : { ok: false, error: "auth" }); }
-      case "order": { const u = authed(d); return out(u ? createOrder(u, d.order || {}) : { ok: false, error: "auth" }); }
-      case "claimPaid": { const u = authed(d); return out(u ? claimPaid(u, d.code) : { ok: false, error: "auth" }); }
+      case "order": {
+        const u = authed(d);
+        if (u) return out(createOrder(u, d.order || {}));
+        if (d.token) return out({ ok: false, error: "auth" });            // had a session but it is no longer valid
+        return out(createGuestOrder(d.guest || {}, d.order || {}));       // no account needed to buy at the normal price
+      }
+      case "claimPaid": { const u = authed(d); return out(claimPaid(u, d.code, d.phone)); }
       case "fav": { const u = authed(d); return out(u ? saveFavs(u, d.favs) : { ok: false, error: "auth" }); }
     }
     return out({ ok: false, error: "unknown action" });
@@ -164,8 +169,9 @@ function dealIds() {                        // products that may be on weekly de
   [s[0], s[s.length - 1], s[s.length - 2]].forEach(x => set[x] = 1);   // the picks do not depend on the week
   return set;
 }
-function minUnitPrice(id, member, bonus, life) {
+function minUnitPrice(id, member, bonus, life, guest) {
   const g = guestOf(id), f = floorOf(id), c = [g];
+  if (guest) return g;                                                          // no account = normal price, no discounts
   c.push(Math.max(rnd100(g * 0.70), f) * (dealIds()[id] ? 1 : 99));             // deal: up to 30% off, only on deal picks
   if (member) c.push(Math.max(rnd100(g * (1 - MEMBER_DISC - (bonus ? BONUS_DISC : 0))), f));
   if (life >= TIER1_PTS) c.push(Math.min(Math.max(Math.ceil(PD[id].cost * (1 + (life >= TIER2_PTS ? TIER2_MARKUP : TIER1_MARKUP)) / 100) * 100, f), g));
@@ -178,8 +184,19 @@ function cleanCart(cart) {
 }
 
 /* ---------- orders ---------- */
-function createOrder(u, o) {
-  const prof = profile(u), kind = o.kind === "member" ? "member" : "shop";
+// Buying never requires an account or membership: guests pay the normal price.
+function createGuestOrder(g, o) {
+  const name = String(g.name || "").trim().slice(0, 60), phone = normPhone(g.phone), email = normEmail(g.email);
+  if (!name || phone.length < 8) return { ok: false, error: "guest" };
+  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "email" };
+  const cache = CacheService.getScriptCache(), key = "go:" + phone, n = Number(cache.get(key) || 0);
+  if (n >= 10) return { ok: false, error: "locked" };                          // max 10 guest orders per phone per hour
+  cache.put(key, String(n + 1), 3600);
+  if (o.kind === "member") return { ok: false, error: "auth" };               // membership needs an account
+  return createOrder({ v: [email, name, phone] }, o, true);
+}
+function createOrder(u, o, guest) {
+  const prof = guest ? { member: false, monthPts: 0, life: 0 } : profile(u), kind = o.kind === "member" ? "member" : "shop";
   let cart = {}, items, total = Number(o.total) || 0, pts = 0, note = "", status = "PENDING";
   if (kind === "member") {
     if (prof.member) return { ok: false, error: "already_member" };
@@ -192,7 +209,7 @@ function createOrder(u, o) {
     let min = 0;
     Object.keys(cart).forEach(id => {
       pts += PD[id].pv * cart[id];
-      min += minUnitPrice(id, prof.member, prof.monthPts >= GOAL_PTS, prof.life) * cart[id];
+      min += minUnitPrice(id, prof.member, prof.monthPts >= GOAL_PTS, prof.life, guest) * cart[id];
     });
     pts = Math.round(pts * 100) / 100;
     if (total < min - 100) { status = "REVIEW"; note = "total " + total + " < lowest legit " + min; }
@@ -217,11 +234,12 @@ function rowOf(code) {
   const i = orderRows().map(r => r[0]).indexOf(code);
   return i < 0 ? -1 : i + 2;
 }
-function claimPaid(u, code) {
+function claimPaid(u, code, phone) {
   const r = rowOf(code);
   if (r < 0) return { ok: false };
   const v = ORD().getRange(r, 1, 1, 9).getValues()[0];
-  if (normEmail(v[2]) !== normEmail(u.v[0])) return { ok: false };               // only your own orders
+  const mine = u ? normEmail(v[2]) === normEmail(u.v[0]) : (normPhone(phone).length === 8 && normPhone(v[4]) === normPhone(phone));
+  if (!mine) return { ok: false };                                               // only your own orders
   if (v[8] !== "PENDING") return { ok: true };                                    // never downgrade PAID/REVIEW/etc
   ORD().getRange(r, 10).setValue(new Date());
   ORD().getRange(r, 9).setValue("CLAIMED");
